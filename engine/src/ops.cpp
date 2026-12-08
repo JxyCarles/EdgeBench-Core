@@ -82,7 +82,7 @@ void embedding(TensorView matrix,std::size_t token,std::span<float> output) noex
     if(matrix.dtype==0) {
         std::memcpy(output.data(),matrix.bytes.data()+token*output.size_bytes(),output.size_bytes());
     } else {
-        const auto blocks=output.size()/32, stride=matrix.dtype==1?36u:20u;
+        const std::size_t blocks=output.size()/32, stride=matrix.dtype==1?36u:20u;
         for(std::size_t b=0;b<blocks;++b) {
             const auto* block=matrix.bytes.data()+(token*blocks+b)*stride;
             const auto scale=read_scale(block);
