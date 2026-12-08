@@ -18,13 +18,14 @@ template<class Run> double median(Run run,int repeat) {
     return times[times.size()/2-(times.size()%2==0)]/2+times[times.size()/2]/2;
 }
 double bandwidth(unsigned threads) {
+    omp_set_num_threads(threads);
     constexpr std::size_t n=128ull*1024*1024/sizeof(float);
     eb::Floats a(n,0.0f),b(n,1.0f),c(n,2.0f);
     unsigned step=0;
     const auto ms=median([&] {
         const float scalar=1.7f+static_cast<float>(step++)*.1f;
         const auto start=Clock::now();
-        #pragma omp parallel for schedule(static) num_threads(threads)
+        #pragma omp parallel for schedule(static)
         for(std::ptrdiff_t i=0;i<static_cast<std::ptrdiff_t>(n);++i) a[i]=b[i]+scalar*c[i];
         const auto end=Clock::now();
         volatile float sink=a[n/2];
