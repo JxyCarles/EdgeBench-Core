@@ -27,6 +27,8 @@ if(NOT EB_GIT_RESULT EQUAL 0)
   message(FATAL_ERROR "Build from a committed source revision to record its provenance")
 endif()
 configure_file(engine/include/eb/build.hpp.in generated/eb/build.hpp @ONLY)
+set_property(SOURCE engine/src/main.cpp engine/tests/test_kv_cache.cpp benchmarks/roofline.cpp
+  APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/generated/eb/build.hpp")
 target_include_directories(edgebench PUBLIC "${CMAKE_CURRENT_BINARY_DIR}/generated")
 add_executable(eb-bench benchmarks/roofline.cpp)
 target_link_libraries(eb-bench PRIVATE edgebench)

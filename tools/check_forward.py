@@ -39,6 +39,12 @@ def main():
             got, ms = run_model(args.runner, args.weights, mode, len(expected), case["prompt_token_ids"])
             matched = sum(a==b for a,b in zip(got,expected))
             row["runs"][mode] = {"matched_token_positions":matched, "token_ids":got, "wall_ms":ms}
+            if mode!="fp32":
+                command=[str(args.runner),"compare-kv",str(args.weights),mode,str(len(expected)),
+                         *map(str,case["prompt_token_ids"]),*map(str,expected)]
+                same=json.loads(subprocess.check_output(command,text=True,timeout=180))
+                row["runs"][mode]["same_prefix"]=same
+                print(f"case {idx} {mode} same-prefix: {same}",flush=True)
             print(f"case {idx} {mode}: {matched}/{len(expected)} ({ms:.1f} ms)",flush=True)
             if mode=="fp32" and got!=expected:
                 passed = False
