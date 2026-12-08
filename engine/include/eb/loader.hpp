@@ -22,6 +22,7 @@ public:
     ModelFile(const ModelFile&)=delete;
     ModelFile& operator=(const ModelFile&)=delete;
     TensorView tensor(std::string_view) const;
+    [[nodiscard]] std::span<const std::byte> header() const noexcept { return {data_,256}; }
     [[nodiscard]] unsigned quant_mode() const noexcept { return quant_; }
 private:
     void release() noexcept;
