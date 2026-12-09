@@ -108,7 +108,7 @@ void batch(const char* weight,const char* vocab_file,const char* prompts_file,un
 void decode_bench(const char* weight,unsigned tokens,unsigned repeats) {
     if(!tokens || !repeats || repeats>100) throw std::invalid_argument("Invalid decode test dimensions");
     const eb::ModelFile file(weight);
-    eb::Model model(file,tokens,eb::KvMode::fp32);
+    eb::Model model(file,tokens,eb::KvMode::fp16);
     const auto run=[&] {
         model.reset();
         const auto started=Clock::now();

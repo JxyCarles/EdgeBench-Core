@@ -25,14 +25,16 @@ def main():
     revision,compiler,flags=subprocess.check_output([exe,"build-info"],text=True).splitlines()
     edge=[str(exe),"bench-decode",str(args.ebm),str(TOKENS),str(REPEATS)]
     other=[str(args.llama_bench.resolve()),"-m",str(args.gguf),"-p","0","-n",str(TOKENS),
-           "-t","4","-ngl","0","-ctk","f32","-ctv","f32","-fa","off","-r",str(REPEATS),"-o","json"]
+           "-t","4","-ngl","0","-ctk","f16","-ctv","f16","-fa","off","-r",str(REPEATS),"-o","json"]
     rates=json.loads(subprocess.check_output(edge,text=True,timeout=180))
-    proc=subprocess.run(other,capture_output=True,text=True,check=True,timeout=180)
+    proc=subprocess.run(other,capture_output=True,text=True,timeout=180)
+    if proc.returncode:
+        raise RuntimeError(proc.stderr or proc.stdout)
     raw=json.loads(proc.stdout)
     if len(raw)!=1:
         raise RuntimeError("Expected exactly one llama-bench decode result")
     row=raw[0]
-    if (row["n_threads"],row["n_prompt"],row["n_gen"],row["type_k"],row["type_v"],row["n_gpu_layers"])!=(4,0,TOKENS,"f32","f32",0):
+    if (row["n_threads"],row["n_prompt"],row["n_gen"],row["type_k"],row["type_v"],row["n_gpu_layers"])!=(4,0,TOKENS,"f16","f16",0):
         raise RuntimeError(f"llama-bench settings did not match: {row}")
     theirs=row["samples_ts"]
     if any(len(data)!=REPEATS or any(not math.isfinite(x) or x<=0 for x in data) for data in (rates,theirs)):
@@ -42,7 +44,7 @@ def main():
            "llama_release":json.loads(args.release.read_text(encoding="utf-8-sig")),"llama_build_commit":row["build_commit"],
            "same_checkpoint_directory":str(args.checkpoint),"checkpoint_safetensors_sha256":file_hash(args.checkpoint/"model.safetensors"),
            "gguf_sha256":file_hash(args.gguf),"gguf_bytes":args.gguf.stat().st_size,
-           "edge_ebm_sha256":file_hash(args.ebm),"threads":4,"decode_tokens":TOKENS,"repetitions":REPEATS,
+           "edge_ebm_sha256":file_hash(args.ebm),"kv_precision":"fp16","threads":4,"decode_tokens":TOKENS,"repetitions":REPEATS,
            "edge":{"command":edge,"tokens_per_second_samples":rates,"median_tps":statistics.median(rates)},
            "llama_cpp":{"command":other,"tokens_per_second_samples":theirs,"median_tps":statistics.median(theirs),
                         "raw":row,"stderr":proc.stderr}}
