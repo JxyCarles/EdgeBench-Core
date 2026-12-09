@@ -50,7 +50,7 @@ try {
     assert.ok(run.baselineMs>0&&run.q8Ms>0);
     measured.push(run);
   }
-  await page.getByLabel("阶段",{exact:true}).selectOption("128");
+  await page.locator("#native").getByRole("combobox",{name:/阶段/}).selectOption("128");
   await page.getByRole("button",{name:/v3 AVX2/}).click();
   await page.getByRole("button",{name:"解读当前运行"}).click();
   await page.getByTestId("advice").waitFor();
