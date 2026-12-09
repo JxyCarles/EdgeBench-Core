@@ -4,7 +4,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 enable_testing()
 find_package(OpenMP REQUIRED)
 add_library(edgebench engine/src/loader.cpp engine/kernels/gemm_v0_naive.cpp engine/kernels/gemm_v1_reorder_omp.cpp engine/kernels/gemm_v2_tiled.cpp engine/kernels/gemm_v3_avx2.cpp engine/kernels/gemm_v4_quant_fused.cpp)
-target_sources(edgebench PRIVATE engine/src/kv_cache.cpp engine/src/ops.cpp engine/src/model.cpp)
+target_sources(edgebench PRIVATE engine/src/kv_cache.cpp engine/src/ops.cpp engine/src/model.cpp engine/src/fsm_decoder.cpp)
 target_include_directories(edgebench PUBLIC engine/include)
 target_compile_features(edgebench PUBLIC cxx_std_20)
 target_link_libraries(edgebench PUBLIC OpenMP::OpenMP_CXX)
@@ -27,7 +27,7 @@ if(NOT EB_GIT_RESULT EQUAL 0)
   message(FATAL_ERROR "Build from a committed source revision to record its provenance")
 endif()
 configure_file(engine/include/eb/build.hpp.in generated/eb/build.hpp @ONLY)
-set_property(SOURCE engine/src/main.cpp engine/tests/test_kv_cache.cpp benchmarks/roofline.cpp
+set_property(SOURCE engine/src/main.cpp engine/src/fsm_main.cpp engine/tests/test_kv_cache.cpp benchmarks/roofline.cpp
   APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/generated/eb/build.hpp")
 target_include_directories(edgebench PUBLIC "${CMAKE_CURRENT_BINARY_DIR}/generated")
 add_executable(eb-bench benchmarks/roofline.cpp)
@@ -51,3 +51,9 @@ add_test(NAME fp32-greedy-reference COMMAND Python3::Interpreter
   --runner "$<TARGET_FILE:eb-run>" --weights "${EB_WEIGHTS_DIR}/smollm2-fp32.ebm"
   --output "${CMAKE_CURRENT_BINARY_DIR}/forward_ctest.json")
 set_tests_properties(fp32-greedy-reference PROPERTIES TIMEOUT 240)
+
+add_executable(eb-fsm engine/src/fsm_main.cpp)
+target_link_libraries(eb-fsm PRIVATE edgebench)
+add_executable(test-fsm engine/tests/test_fsm.cpp)
+target_link_libraries(test-fsm PRIVATE edgebench)
+add_test(NAME tool-grammar COMMAND test-fsm)

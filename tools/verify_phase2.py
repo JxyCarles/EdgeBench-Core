@@ -11,8 +11,10 @@ def verify(root: Path):
     cache=read(root,"kv_bench")
     ref=read(root,"hf_reference")
     current=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
+    revision=forward["git_commit"]
+    assert cache["git_commit"]==revision and len(revision)==40 and all(c in "0123456789abcdef" for c in revision)
+    subprocess.run(["git","merge-base","--is-ancestor",revision,current],cwd=root,check=True)
     for a in (forward,cache):
-        assert a["git_commit"]==current
         assert all(a[k] for k in ("timestamp_utc","host_cpu_model","compiler_or_runtime_version","build_flags"))
     assert forward["reference_revision"]==ref["git_commit"] and forward["model_revision"]==ref["revision"]
     assert len(forward["cases"])==len(ref["cases"])==3

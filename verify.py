@@ -7,11 +7,12 @@ import struct
 import subprocess
 import sys
 from tools.verify_phase2 import verify as verify_phase2
+from tools.verify_phase3 import verify as verify_phase3
 
 def main():
     root = Path(__file__).resolve().parent
     artifact_commits = {}
-    subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "engine", "benchmarks", "tools", "CMakeLists.txt", "Build-Local.ps1", "Export-Local.ps1", "Phase2-Local.ps1", "verify.py"], cwd=root, check=True)
+    subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "engine", "benchmarks", "tools", "CMakeLists.txt", "Build-Local.ps1", "Export-Local.ps1", "Phase2-Local.ps1", "Phase3-Local.ps1", "verify.py"], cwd=root, check=True)
     for name in ("hf_reference", "kernels", "roofline"):
         data = json.loads((root / "artifacts" / f"{name}.json").read_text(encoding="utf-8"))
         for key in ("timestamp_utc", "git_commit", "host_cpu_model", "compiler_or_runtime_version", "build_flags"):
@@ -44,8 +45,10 @@ def main():
     print("Phase 1: checked 3 hashed model exports, 3 PyTorch references, 72 kernel rows and 72 Roofline points.")
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in ([],["--phase2"]):
-        raise SystemExit("Usage: verify.py [--phase2]")
+    if sys.argv[1:] not in ([],["--phase2"],["--phase3"]):
+        raise SystemExit("Usage: verify.py [--phase2|--phase3]")
     main()
     if sys.argv[1:]:
         verify_phase2(Path(__file__).resolve().parent)
+    if sys.argv[1:]==["--phase3"]:
+        verify_phase3(Path(__file__).resolve().parent)
