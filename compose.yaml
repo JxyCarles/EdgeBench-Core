@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${EDGEBENCH_API_PORT:-8877}:8767"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    tmpfs: [/tmp]
+    volumes:
+      - evidence:/app/runtime
+volumes:
+  evidence:

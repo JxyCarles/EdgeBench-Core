@@ -8,6 +8,7 @@ import subprocess
 import sys
 from tools.verify_phase2 import verify as verify_phase2
 from tools.verify_phase3 import verify as verify_phase3
+from tools.verify_phase4 import verify as verify_phase4
 
 def main():
     root = Path(__file__).resolve().parent
@@ -45,10 +46,13 @@ def main():
     print("Phase 1: checked 3 hashed model exports, 3 PyTorch references, 72 kernel rows and 72 Roofline points.")
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in ([],["--phase2"],["--phase3"]):
-        raise SystemExit("Usage: verify.py [--phase2|--phase3]")
+    if sys.argv[1:] not in ([],["--phase2"],["--phase3"],["--phase4"]):
+        raise SystemExit("Usage: verify.py [--phase2|--phase3|--phase4]")
     main()
     if sys.argv[1:]:
         verify_phase2(Path(__file__).resolve().parent)
-    if sys.argv[1:]==["--phase3"]:
+    if sys.argv[1:] in (["--phase3"],["--phase4"]):
         verify_phase3(Path(__file__).resolve().parent)
+
+    if sys.argv[1:]==["--phase4"]:
+        verify_phase4(Path(__file__).resolve().parent)

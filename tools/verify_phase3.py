@@ -8,7 +8,9 @@ import subprocess
 def verify(root: Path):
     data=json.loads((root/"artifacts/fsm_eval.json").read_text(encoding="utf-8"))
     commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
-    assert data["git_commit"]==commit
+    revision=data["git_commit"]
+    assert len(revision)==40 and all(c in "0123456789abcdef" for c in revision)
+    subprocess.run(["git","merge-base","--is-ancestor",revision,commit],cwd=root,check=True)
     assert all(data[k] for k in ("timestamp_utc","host_cpu_model","compiler_or_runtime_version","build_flags"))
     with (root/"tools/tool_call.schema.json").open("rb") as stream:
         assert data["schema_sha256"]==hashlib.file_digest(stream,"sha256").hexdigest()

@@ -1,0 +1,11 @@
+*
+!backend/
+!backend/*.py
+!backend/requirements.txt
+!artifacts/
+!artifacts/kernels.json
+!artifacts/roofline.json
+!artifacts/kv_bench.json
+!artifacts/fsm_eval.json
+!artifacts/llama_cpp_compare.json
+!Dockerfile
