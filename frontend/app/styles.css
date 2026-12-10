@@ -13,3 +13,17 @@ main{padding:30px 36px 60px;max-width:1330px;min-width:0}.pane{margin-bottom:17p
 @keyframes show{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:1000px){.shell{grid-template-columns:167px minmax(0,1fr)}main{padding:20px}.rail{padding:23px 12px}.native-grid{grid-template-columns:1fr}.chart{height:248px}}
 @media(max-width:660px){.shell{display:block}.rail{position:static;min-height:auto;padding:13px 15px;border-right:0;border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap;margin:8px 0 0;font-size:12px}nav a{padding:3px 5px}.rail-state{margin:7px 0 0 0}main{padding:12px}.pane{padding:13px}.headline,.heading{display:block}.tag{display:inline-block;margin-top:6px}.value{padding:8px}.value span{overflow-wrap:anywhere}.plot{padding:4px}.legend em{margin-left:0}.metrics{gap:7px}}
+
+.table-scroll{margin-top:14px;overflow-x:auto;border:1px solid var(--line)}
+.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.experiment table{width:100%;border-collapse:collapse;font-size:13px}
+.experiment th,.experiment td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.experiment thead{background:var(--wash)}
+.experiment tbody tr:last-child>*{border-bottom:0}
+.experiment tbody th,.experiment td{font-family:var(--mono)}
+.experiment td{white-space:nowrap}
+.experiment td ul{margin:0;padding:0;list-style:none}
+.experiment meter{display:block;width:100%;min-width:68px;accent-color:var(--accent)}
+.experiment h3{margin:18px 0 0}
+.experiment-sample summary{cursor:pointer;color:var(--accent);font-weight:600}
+.experiment-sample pre{padding:12px;background:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere}

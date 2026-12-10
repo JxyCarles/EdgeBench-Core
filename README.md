@@ -17,3 +17,23 @@ $env:EB_CPU_MODEL = (Get-ItemPropertyValue 'HKLM:/HARDWARE/DESCRIPTION/System/Ce
 构建脚本使用 MSVC、CMake 和 Ninja。只有 SIMD 翻译单元启用 AVX2，运行时由 CPUID 与 XGETBV 选择路径。单线程和 4 线程都测。Roofline 的算术强度以理论最少张量字节数估算。后续阶段再处理完整 C++ 前向、KV Cache、受限解码与浏览器集成。
 
 导出端本轮验证包版本为 Python 3.13.9、PyTorch 2.15.0+cpu 与 Transformers 4.57.6。可用 `python -m pip install --target .deps transformers==4.57.6` 创建独立的转换依赖，并通过 `Export-Local.ps1 -TorchSitePackages <site-packages>` 引用机器上已有的 CPU PyTorch。
+
+## Phase 2 本地运行
+
+在 PowerShell 运行 `./Phase2-Local.ps1`，会重新构建、运行 CTest 和产出 `artifacts/kv_bench.json`、`artifacts/forward_validation.json`。Phase 1 的基准工件保留。只复核现有工件时运行 `python verify.py --phase2`。
+
+C++ CLI 接受模型文件、KV 模式、输出长度和 prompt token ID。例如：
+
+```powershell
+./build/eb-run.exe run weights/smollm2-fp32.ebm fp32 4 1 9690 198
+```
+
+第三个参数可换 `fp16` 或 `int8`。这里的精度选项用于 KV。权重本身由选定的 EBM 文件决定。完整验收见 [Phase 2 验收](docs/acceptance-phase2.md)。
+
+## Phase 3 结构化工具选择
+
+在 PowerShell 运行 Phase3-Local.ps1，提供已下载的 SmolLM2 tokenizer 目录与可选的隔离 Python 依赖目录。评测需要 Transformers 和 jsonschema。入口源码和可复跑命令说明见 [Phase 3 验收](docs/acceptance-phase3.md)。两引擎对照脚本可通过 python tools/compare_llamacpp.py --help 查看参数。它使用已从同一模型快照转换出的 F32 GGUF。
+
+## Phase 4 本地控制台
+
+浏览器入口为 [127.0.0.1:3777](http://127.0.0.1:3777/)，指标 API 为 [127.0.0.1:8877](http://127.0.0.1:8877/healthz)。编译、控制台启动和回归方法见 [Phase 4 验收](docs/acceptance-phase4.md)。

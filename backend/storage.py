@@ -8,6 +8,12 @@ import sqlite3
 SOURCES={"kernels":"kernels.json","roofline":"roofline.json","kv":"kv_bench.json",
          "fsm":"fsm_eval.json","llama":"llama_cpp_compare.json"}
 
+OPTIONAL_SOURCES = {
+    "e2e_quant_bench": "e2e_quant_bench.json",
+    "fsm_ablation": "fsm_ablation.json",
+    "system_one_eval": "system_one_eval.json",
+}
+
 class Store:
     def __init__(self, path: Path):
         self.path=path
@@ -26,8 +32,13 @@ class Store:
         # Read every input before opening a transaction. An incomplete release
         # cannot replace part of the currently valid snapshot.
         material=[]
-        for name,file in SOURCES.items():
-            raw=(folder/file).read_bytes()
+        for name, file in (SOURCES | OPTIONAL_SOURCES).items():
+            try:
+                raw = (folder / file).read_bytes()
+            except FileNotFoundError:
+                if name in OPTIONAL_SOURCES:
+                    continue
+                raise
             payload=json.loads(raw)
             if not all(payload[k] for k in ("timestamp_utc","git_commit","host_cpu_model")):
                 raise ValueError(f"{file} has no provenance")
@@ -42,8 +53,15 @@ class Store:
             before=dict(db.execute("SELECT name,sha FROM artifacts").fetchall())
             updated={name:sha for name,sha,_ in material}
             db.executemany("INSERT INTO artifacts VALUES (?,?,?) ON CONFLICT(name) DO UPDATE SET sha=excluded.sha,payload=excluded.payload",material)
-            if before!=updated:
+            db.executemany("DELETE FROM artifacts WHERE name=?", [(name,) for name in OPTIONAL_SOURCES.keys() - updated.keys()])
+            if any(before.get(name) != updated[name] for name in SOURCES):
                 db.execute("DELETE FROM advisor_cache")
+
+    def health(self):
+        with self.connect() as db:
+            names = [row[0] for row in db.execute("SELECT name FROM artifacts ORDER BY name")]
+            journal = db.execute("PRAGMA journal_mode").fetchone()[0]
+        return {"ok": True, "artifacts": names, "journal_mode": journal}
 
     def snapshot(self):
         with self.connect() as db:

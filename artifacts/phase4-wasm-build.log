@@ -1,0 +1,6 @@
+emcmake: 'D:\SOFTWARE\WORKING\VisualStudio\Community26\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe' -S wasm -B build/wasm -G Ninja '-DCMAKE_MAKE_PROGRAM=D:\SOFTWARE\WORKING\VisualStudio\Community26\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja\ninja.exe' -DCMAKE_BUILD_TYPE=Release '-DCMAKE_TOOLCHAIN_FILE=C:\Users\IUU\AppData\Local\Temp\edgebench-core-phase4\emsdk-4.0.23\upstream\emscripten\cmake\Modules\Platform\Emscripten.cmake' -DCMAKE_CROSSCOMPILING_EMULATOR=C:/Users/IUU/AppData/Local/Temp/edgebench-core-phase4/emsdk-4.0.23/node/22.16.0_64bit/bin/node.exe in directory E:\Storage\CodeStorage\IUU26\EdgeBench-Core
+-- Configuring done (0.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: E:/Storage/CodeStorage/IUU26/EdgeBench-Core/build/wasm
+ninja: no work to do.
+{"rows": 1536, "cols": 576, "files": {"gate-fp32.bin": {"bytes": 3538944, "sha256": "eead7127bfb19b67c806f6192213a35e1ea1278fbdddbe7f2c4ce054b180ea0e"}, "gate-q8.bin": {"bytes": 995328, "sha256": "3d7f26c30eee99d57cfac0ce40516d93370608b9541f1e5f24c63678963f516a"}, "edgebench.wasm": {"bytes": 22101, "sha256": "47031502f9a9fa4ba23903584d6c460150cc07779c78937dadf01dad59518366"}, "edgebench.mjs": {"bytes": 20169, "sha256": "1fbb6381336727dd8a19d79dcf4013daaa3e22b637e6abb3add7a502de0994f5"}}}

@@ -8,4 +8,7 @@
 !artifacts/kv_bench.json
 !artifacts/fsm_eval.json
 !artifacts/llama_cpp_compare.json
+!artifacts/e2e_quant_bench.json
+!artifacts/fsm_ablation.json
+!artifacts/system_one_eval.json
 !Dockerfile

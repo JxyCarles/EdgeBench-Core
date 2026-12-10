@@ -1,0 +1,123 @@
+{
+  "timestamp_utc": "2026-12-09T07:14:49.729616+00:00",
+  "host_cpu_model": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "git_commit": "d82f95e4ddc1a5f144bd90f323ac710ae494bf3c",
+  "compiler_or_runtime_version": "MSVC 19.50.35728.0",
+  "build_flags": "C++20; Release; /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG; /arch:AVX2 on AVX2 translation unit only; OpenMP -openmp",
+  "llama_release": {
+    "release": "https://github.com/ggml-org/llama.cpp/releases/tag/b11193",
+    "tag": "b11193",
+    "archive_sha256": "1110e183589e0e2ac5b365fb5c3c4a7e149e0760c1989cac18ee426b08e5813a",
+    "source_zip_sha256": "c18e72f09ac6e08d5911c9fd06558347261afc4bc60056c67455d934162e47dc"
+  },
+  "llama_build_commit": "4e7481175",
+  "same_checkpoint_directory": "C:\\Users\\IUU\\AppData\\Local\\Temp\\edgebench-core-phase1-20261208\\hub\\hub\\models--HuggingFaceTB--SmolLM2-135M-Instruct\\snapshots\\5a33ba103645800d7b3790c4448546c1b73efc71",
+  "checkpoint_safetensors_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+  "gguf_sha256": "d86347e3a9c5d5caef1d5919c4ccdc475234603abc822e508c06ced64cbe14c5",
+  "gguf_bytes": 539845632,
+  "edge_ebm_sha256": "7c31f18f068148d16a41996d1d4e876d24f223d6b300b3aed4ff93557494cda8",
+  "kv_precision": "fp16",
+  "threads": 4,
+  "decode_tokens": 128,
+  "repetitions": 3,
+  "edge": {
+    "command": [
+      "E:\\Storage\\CodeStorage\\IUU26\\EdgeBench-Core\\build\\eb-fsm.exe",
+      "bench-decode",
+      "weights\\smollm2-fp32.ebm",
+      "128",
+      "3"
+    ],
+    "tokens_per_second_samples": [
+      70.66053635,
+      71.1033095,
+      71.29106163
+    ],
+    "median_tps": 71.1033095
+  },
+  "llama_cpp": {
+    "command": [
+      "C:\\Users\\IUU\\AppData\\Local\\Temp\\edgebench-core-phase3\\bin\\llama-bench.exe",
+      "-m",
+      "C:\\Users\\IUU\\AppData\\Local\\Temp\\edgebench-core-phase3\\smollm2-fp32.gguf",
+      "-p",
+      "0",
+      "-n",
+      "128",
+      "-t",
+      "4",
+      "-ngl",
+      "0",
+      "-ctk",
+      "f16",
+      "-ctv",
+      "f16",
+      "-fa",
+      "off",
+      "-r",
+      "3",
+      "-o",
+      "json"
+    ],
+    "tokens_per_second_samples": [
+      91.5641,
+      89.8556,
+      85.8563
+    ],
+    "median_tps": 89.8556,
+    "raw": {
+      "build_commit": "4e7481175",
+      "build_number": 11193,
+      "cpu_info": "AMD Ryzen 7 9800X3D 8-Core Processor           ",
+      "gpu_info": "",
+      "backends": "CPU",
+      "model_filename": "C:\\Users\\IUU\\AppData\\Local\\Temp\\edgebench-core-phase3\\smollm2-fp32.gguf",
+      "model_type": "llama 256M all F32",
+      "model_size": 538060032,
+      "model_n_params": 134515008,
+      "n_batch": 2048,
+      "n_ubatch": 512,
+      "n_threads": 4,
+      "cpu_mask": "0x0",
+      "cpu_strict": false,
+      "poll": 50,
+      "type_k": "f16",
+      "type_v": "f16",
+      "n_gpu_layers": 0,
+      "n_cpu_moe": 0,
+      "split_mode": "layer",
+      "main_gpu": 0,
+      "no_kv_offload": false,
+      "flash_attn": 0,
+      "devices": "auto",
+      "tensor_split": "0.00",
+      "tensor_buft_overrides": "none",
+      "load_mode": "auto",
+      "lazy_mode": "auto",
+      "embeddings": false,
+      "no_op_offload": 0,
+      "no_host": false,
+      "fit_target": 0,
+      "fit_min_ctx": 0,
+      "n_prompt": 0,
+      "n_gen": 128,
+      "n_depth": 0,
+      "test_time": "2026-12-09T07:14:45Z",
+      "avg_ns": 1437765966,
+      "stddev_ns": 47864945,
+      "avg_ts": 89.092017,
+      "stddev_ts": 2.929491,
+      "samples_ns": [
+        1397927900,
+        1424507500,
+        1490862500
+      ],
+      "samples_ts": [
+        91.5641,
+        89.8556,
+        85.8563
+      ]
+    },
+    "stderr": "load_backend: loaded RPC backend from C:\\Users\\IUU\\AppData\\Local\\Temp\\edgebench-core-phase3\\bin\\ggml-rpc.dll\nload_backend: loaded CPU backend from C:\\Users\\IUU\\AppData\\Local\\Temp\\edgebench-core-phase3\\bin\\ggml-cpu-zen4.dll\n"
+  }
+}

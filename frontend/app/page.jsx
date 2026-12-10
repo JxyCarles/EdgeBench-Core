@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import Experiments from "./experiments";
 
 const fmt=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):"—";
 const levels={v0:"v0 朴素 FP32",v1:"v1 循环重排",v2:"v2 Cache 分块",v3:"v3 AVX2/FMA",v4_q8:"v4 Q8",v4_q4:"v4 Q4"};
@@ -113,7 +114,7 @@ export default function Page() {
   return <div className="shell">
     <aside className="rail">
       <a className="brand" href="#run"><span className="logo" aria-hidden="true"><i></i><i></i><i></i></span>EdgeBench<span>Core</span></a>
-      <nav aria-label="页面导航"><a href="#run">浏览器实跑</a><a href="#native">CPU Roofline</a><a href="#kv">KV 缓存</a><a href="#fsm">约束解码</a></nav>
+      <nav aria-label="页面导航"><a href="#run">浏览器实跑</a><a href="#native">CPU Roofline</a><a href="#kv">KV 缓存</a><a href="#fsm">约束解码</a><a href="#quantization">整模型量化</a><a href="#fsm-ablation">字段顺序</a><a href="#system-one">System One</a></nav>
       <div className="rail-state" data-testid="api-state"><i className={site.kind==="ready"?"online":""}></i>{site.kind==="ready"?"本地指标已连接":site.kind==="failed"?"本地指标不可用":"正在连接指标服务"}</div>
     </aside>
     <main>
@@ -156,6 +157,7 @@ export default function Page() {
         <div className="heading"><div><h2>结构化解码</h2><p>同一批 30 条提示对照输出格式与工具选择。</p></div></div>
         {data&&<div className="metrics"><div><b>裸解码合规</b><strong>{data.fsm.summary.bare.schema_valid}/{data.fsm.case_count}</strong></div><div><b>FSM 合规</b><strong>{data.fsm.summary.fsm.schema_valid}/{data.fsm.case_count}</strong></div><div><b>FSM 选对工具</b><strong>{data.fsm.summary.fsm.tool_correct}/{data.fsm.case_count}</strong></div></div>}
       </section>
+      {data && <Experiments datasets={data} />}
     </main>
   </div>;
 }

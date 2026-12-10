@@ -1,0 +1,13 @@
+{
+  "timestamp_utc":"2026-12-08T05:11:02.5547598+00:00",
+  "git_commit":"bcac814b4efb56f55f2fb2f95ffb979ea9eb5c18",
+  "host_cpu_model":"AMD Ryzen 7 9800X3D 8-Core Processor",
+  "compiler_or_runtime_version":"MSVC 19.50.35728.0",
+  "build_flags":"C++20; Release; /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG; /arch:AVX2 on AVX2 translation unit only; OpenMP -openmp",
+  "layers":30, "kv_heads":3, "head_dim":64, "seq_len":1024, "block_size":16, "attention_repeats":25,
+  "runs":[
+    {"mode":"fp32","payload_bytes":47185920,"pool_and_index_bytes":47201520,"decode_cpp_allocations":0,"last_token_append_all_layers_us":6,"mean_single_head_attention_us":125.492,"sample_max_abs_vs_fp32":0},
+    {"mode":"fp16","payload_bytes":23592960,"pool_and_index_bytes":23608560,"decode_cpp_allocations":0,"last_token_append_all_layers_us":17.9,"mean_single_head_attention_us":172.736,"sample_max_abs_vs_fp32":8.611939847e-06},
+    {"mode":"int8","payload_bytes":12533760,"pool_and_index_bytes":12549360,"decode_cpp_allocations":0,"last_token_append_all_layers_us":29.7,"mean_single_head_attention_us":155.196,"sample_max_abs_vs_fp32":0.0001777745783}
+  ]
+}

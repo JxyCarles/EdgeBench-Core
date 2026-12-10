@@ -1,0 +1,34 @@
+{
+  "samples": [
+    {
+      "estimated_bytes": 37685821.44,
+      "mem_usage": "35.94MiB / 256MiB",
+      "timestamp_utc": "2026-12-09T08:20:11.6572509+00:00"
+    },
+    {
+      "estimated_bytes": 36679188.48,
+      "mem_usage": "34.98MiB / 256MiB",
+      "timestamp_utc": "2026-12-09T08:20:17.7511518+00:00"
+    },
+    {
+      "estimated_bytes": 36542873.6,
+      "mem_usage": "34.85MiB / 256MiB",
+      "timestamp_utc": "2026-12-09T08:20:24.5321647+00:00"
+    }
+  ],
+  "loopback_only": true,
+  "timestamp_utc": "2026-12-09T08:20:24.6356252+00:00",
+  "image_bytes": 48712845,
+  "peak_sample_bytes": 37685821.44,
+  "user": "10001:10001",
+  "readonly_rootfs": true,
+  "host_cpu_model": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "container": "9ee7a123e85a02aac0e906308564c7f92a7c266253eb9f429f69aeeddad922b1",
+  "advisor_cache_hit": true,
+  "build_flags": "Python 3.13 slim; non-root; read-only rootfs; capabilities dropped; Docker cap 256 MiB",
+  "compiler_or_runtime_version": "29.2.1",
+  "memory_limit_bytes": 268435456,
+  "git_commit": "dd47949c369052f190ca649f1abf84087120973d",
+  "mem_gate_pass": true,
+  "journal_mode": "wal"
+}

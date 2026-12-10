@@ -1,0 +1,29 @@
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.4.3
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: E:/Storage/CodeStorage/IUU26/EdgeBench-Core/build
+ninja: no work to do.
+Test project E:/Storage/CodeStorage/IUU26/EdgeBench-Core/build
+    Start 1: kernel-correctness
+1/5 Test #1: kernel-correctness ...............   Passed    0.48 sec
+    Start 2: kv-cache
+2/5 Test #2: kv-cache .........................   Passed    0.02 sec
+    Start 3: model-state
+3/5 Test #3: model-state ......................   Passed    0.16 sec
+    Start 4: fp32-greedy-reference
+4/5 Test #4: fp32-greedy-reference ............   Passed    2.84 sec
+    Start 5: tool-grammar
+5/5 Test #5: tool-grammar .....................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   3.78 sec
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"summary": {"bare": {"json_parseable": 0, "schema_valid": 0, "tool_correct": 0}, "fsm": {"json_parseable": 30, "schema_valid": 30, "tool_correct": 11}}, "mask_latency_us": {"count": 746, "mean": 9.067694369973191, "median": 4.9, "p95": 27.5, "max": 87}, "setup": {"index_ms": 55.9028, "dfa_states": 253, "token_budget": 256}}
+Phase 1: checked 3 hashed model exports, 3 PyTorch references, 72 kernel rows and 72 Roofline points.
+Phase 2: 96/96 FP32 token ids, no KV hot-path C++ allocations, and both INT8 memory gates.
+Phase 3: 30/30 structured objects, verified report and measured mask latency.

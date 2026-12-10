@@ -26,10 +26,7 @@ class AdviceRequest(BaseModel):
 
 @app.get("/healthz")
 def health():
-    data,_=STORE.snapshot()
-    with STORE.connect() as db:
-        journal=db.execute("PRAGMA journal_mode").fetchone()[0]
-    return {"ok":True,"artifacts":sorted(data),"journal_mode":journal}
+    return STORE.health()
 
 @app.get("/api/data")
 def data():

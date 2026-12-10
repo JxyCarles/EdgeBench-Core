@@ -1,0 +1,5 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+{'path': 'weights/smollm2-fp32.ebm', 'bytes': 538095104, 'sha256_payload': '1d6a7bd25d0cbd3e3816c8e6233d2f2f632afe420c51accaa9ef27eeff9faccb', 'quant_mode': 0}
+{'path': 'weights/smollm2-q8.ebm', 'bytes': 151465472, 'sha256_payload': '093715a47880d0d35d949bddeff2baabbb49686cb8fbd248176ccc859292c1ca', 'quant_mode': 1}
+{'path': 'weights/smollm2-q4.ebm', 'bytes': 84225536, 'sha256_payload': 'f7493d18326e19052e7fc9ac34125495103edf93715cd0729c4d21ce311fa468', 'quant_mode': 2}
+Verified 3 PyTorch reference cases

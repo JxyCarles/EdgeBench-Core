@@ -9,8 +9,20 @@ def verify(root):
     folder=root/"frontend/public/wasm"
     m=json.loads((folder/"manifest.json").read_text(encoding="utf-8"))
     b=json.loads((root/"artifacts/wasm_browser.json").read_text(encoding="utf-8"))
-    expected=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
-    assert m["git_commit"]==b["git_commit"]==expected
+    measured = m["git_commit"]
+    assert measured == b["git_commit"] and len(measured) == 40
+    assert all(c in "0123456789abcdef" for c in measured)
+    subprocess.run(["git", "merge-base", "--is-ancestor", measured, "HEAD"], cwd=root, check=True)
+    # Evidence and documentation are committed after the measured build.
+    paths = [".", ":(exclude)artifacts/**", ":(exclude)docs/**", ":(exclude)README.md"]
+    subprocess.run(["git", "diff", "--quiet", measured, "HEAD", "--", *paths], cwd=root, check=True)
+    subprocess.run(["git", "diff", "--quiet", "HEAD", "--", *paths], cwd=root, check=True)
+    assert b["tested_widths"] == [1280, 390, 320]
+    for name in ("e2e_quant_bench", "fsm_ablation", "system_one_eval"):
+        assert name in b["api_artifacts"]
+        raw = (root / "artifacts" / f"{name}.json").read_bytes()
+        assert b["experiment_sha256"][name] == hashlib.sha256(raw).hexdigest()
+    assert b["screenshot_sha256"] == hashlib.sha256((root / "artifacts/phase4-ui.png").read_bytes()).hexdigest()
     for k in ("timestamp_utc","host_cpu_model","compiler_or_runtime_version","build_flags"):
         assert m[k] and b[k]
     assert b["cross_origin_isolated"] and b["advisor_cache_hit"] and b["sqlite_journal_mode"]=="wal"

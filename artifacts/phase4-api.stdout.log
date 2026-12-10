@@ -1,0 +1,12 @@
+INFO:     127.0.0.1:63013 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63013 - "GET /api/data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63013 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63013 - "GET /api/data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63013 - "POST /api/advice HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59165 - "GET /api/data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59165 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59165 - "GET /api/data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59165 - "POST /api/advice HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59165 - "POST /api/advice HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59165 - "POST /api/advice HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54371 - "GET /healthz HTTP/1.1" 200 OK
