@@ -38,3 +38,20 @@ $ids = (Get-Content artifacts/hf_reference.json -Raw | ConvertFrom-Json).cases[0
 llama.cpp 使用 b11193 的 llama-quantize --pure，从历史对照中已校验 SHA-256 的 FP32 GGUF 生成 Q8_0 与 Q4_0。llama-bench 参数为 `-p 0 -n 64 -t 4 -ngl 0 -ctk f16 -ctv f16 -fa off -r 3 -o json`，单线程改用 `-t 1`。本次未复测 llama.cpp FP32。
 
 [原始采样与构建信息](../artifacts/e2e_quant_bench.json)
+
+## 提交后的补充验收
+
+2026-12-10 在修复提交 `18f2e1a` 上复核，性能工件记录的六个关键源码文件 SHA-256 均与当前源码一致。重新执行 Release 构建、CTest（5/5）与 `verify.py --phase4` 全部退出 0。上文的工作树检查失败发生在提交前。性能表沿用同机原始采样，本次补验没有重新计时。
+
+## 提交后重新测量
+
+原生源码提交 18f2e1a。上述首轮数据保存在 previous_measurement，下表为提交后使用相同工作量重新测量的三次中位数。Release 和标量各通过 5/5 CTest，WASM 重新构建并实跑 Chrome 后 verify.py --phase4 退出码为 0。
+
+| 权重 | 线程 | 首 token（ms） | greedy（tok/s） |
+|---|---:|---:|---:|
+| fp32 | 1 | 502.92 | 58.18 |
+| q8 | 1 | 319.21 | 92.66 |
+| q4 | 1 | 355.67 | 77.97 |
+| fp32 | 4 | 463.79 | 61.52 |
+| q8 | 4 | 178.32 | 122.56 |
+| q4 | 4 | 193.22 | 121.66 |
