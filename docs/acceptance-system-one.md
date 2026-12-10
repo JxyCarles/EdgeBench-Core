@@ -21,3 +21,15 @@
 ## 轻量容器默认配置
 
 实跑临时 Docker 容器，使用 UID/GID 10001、只读根文件系统、全部 capabilities 移除、256 MiB 限额。/healthz 返回正常，未配置本地模型时 /v1/systemone 返回 503，单次空闲采样 39.16 MiB。该数值只描述默认离线展示服务。[容器采样](../artifacts/system_one_container.json)
+
+## 三仓实际联调
+
+- EdgePulse 提交 b66c885。设置 EDGEPULSE_SYSTEMONE_URL 指向回环 API 后，从 POST /api/runs 触发未知故障。真实模型调用约 804 ms，返回严重度和升级概率，随后仍进入原慢路径。该次慢路径用测试替身模拟不可用，诊断保持 insufficient。关闭配置后 verify.py 20/20、eval.py 50/50。
+- TraceForge-Gateway 提交 d64f2ea，测试隔离修正提交 ecb4a22。设置 TRACEFORGE_SYSTEMONE_URL 后，MCP 只读调用的真实模型建议约 729 ms，独立咨询请求约 732 ms。测试日志触发既有污点规则，写请求被人工审批门禁拦截。模型在该条日志上的风险概率约 0.27，因此其输出仅用于建议。关闭配置后 verify.py 22/22 并重新导出安全审计。
+- 两个消费方使用 1.5 秒套接字超时，并验证了超时、非法响应和关闭配置。上游仅收到本地提取的结构化字段。这里的耗时来自单次真实请求。
+
+[跨仓联调原始响应](../artifacts/system_one_consumers.json)
+
+## 最终回归
+
+Release 与关闭 AVX2 的构建分别通过 6/6 CTest。重新构建 WASM 后实跑 Chrome 1/4 线程 SIMD、现有页面/API 和三种窗口宽度，verify.py --phase4 退出码为 0。浏览器记录对应 S3 实现提交 5624d19。本轮范围截至 S3。
