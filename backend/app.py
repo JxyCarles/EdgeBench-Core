@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 from .advisor import explain,run_id
 from .storage import Store
+from .system_one_api import router as system_one_router
 
 ROOT=Path(__file__).resolve().parent.parent
 STORE=Store(Path(os.environ.get("EDGEBENCH_DB",ROOT/"runtime"/"edgebench-core.sqlite3")))
@@ -18,6 +19,7 @@ async def lifespan(app):
     yield
 
 app=FastAPI(title="EdgeBench-Core local metrics",lifespan=lifespan)
+app.include_router(system_one_router)
 
 class AdviceRequest(BaseModel):
     run_id:str=Field(max_length=240,min_length=1)

@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-12-10T07:47:09.3664961+00:00",
+  "health": {
+    "ok": true,
+    "artifacts": [
+      "fsm",
+      "kernels",
+      "kv",
+      "llama",
+      "roofline"
+    ],
+    "journal_mode": "wal"
+  },
+  "inference_http_status": 503,
+  "memory_sample": "39.16MiB / 256MiB",
+  "image_id": "sha256:6e3567b0ce44ad8fb900a11438c59c8ed1892de1e748baeaec7be5ad080a6ae6",
+  "user": "10001:10001",
+  "read_only": "true"
+}
