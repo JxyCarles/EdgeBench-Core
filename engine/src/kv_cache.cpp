@@ -54,12 +54,14 @@ KvCache::KvCache(std::size_t layers,std::size_t capacity,std::size_t heads,std::
         throw std::length_error("KV INT8 stride overflow");
     const auto page_count=multiply(layers,pages_per_layer_);
     pool_.resize(multiply(page_count,page_bytes_));
-    pages_.resize(page_count);
+    pages_.resize(page_count, std::numeric_limits<std::size_t>::max());
     lengths_.resize(layers);
 }
 void KvCache::reset() noexcept {
     std::fill(lengths_.begin(),lengths_.end(),0);
-    allocated_=0;
+}
+void KvCache::truncate(std::size_t length) noexcept {
+    for (auto& current : lengths_) current = std::min(current, length);
 }
 std::size_t KvCache::reserved_bytes() const noexcept {
     return pool_.capacity()+(pages_.capacity()+lengths_.capacity())*sizeof(std::size_t);
@@ -97,7 +99,7 @@ void KvCache::append(std::size_t layer,std::span<const float> key,std::span<cons
     if(!std::ranges::all_of(key,finite) || !std::ranges::all_of(value,finite))
         throw std::invalid_argument("KV values must be finite");
     auto& page=pages_[layer*pages_per_layer_+pos/block_size];
-    if(pos%block_size==0) page=allocated_++;
+    if(page==std::numeric_limits<std::size_t>::max()) page=allocated_++;
     for(std::size_t head=0;head<heads_;++head) {
         auto* k=pool_.data()+page*page_bytes_+((pos%block_size)*heads_+head)*2*stride_;
         write(k,key.subspan(head*dim_,dim_));

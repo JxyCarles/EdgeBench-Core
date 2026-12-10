@@ -15,6 +15,7 @@ class Model {
 public:
     Model(const ModelFile& weights,std::size_t capacity,KvMode mode);
     void reset() noexcept;
+    void rewind(std::size_t position);
     std::span<const float> step(std::size_t token,bool need_logits=true);
     [[nodiscard]] std::size_t position() const noexcept { return position_; }
     [[nodiscard]] const ModelConfig& config() const noexcept { return config_; }

@@ -12,6 +12,7 @@ public:
     static constexpr std::size_t block_size=16;
     KvCache(std::size_t layers,std::size_t capacity,std::size_t heads,std::size_t head_dim,KvMode mode);
     void reset() noexcept;
+    void truncate(std::size_t length) noexcept;
     void append(std::size_t layer,std::span<const float> key,std::span<const float> value);
     void attend(std::size_t layer,std::size_t head,std::span<const float> query,
                 std::span<float> scores,std::span<float> output) const;

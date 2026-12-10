@@ -67,6 +67,11 @@ Model::Model(const ModelFile& file,std::size_t capacity,KvMode mode)
     }
 }
 void Model::reset() noexcept { position_=0;kv_.reset(); }
+void Model::rewind(std::size_t position) {
+    if (position > position_) throw std::out_of_range("Cannot rewind beyond current prefix");
+    kv_.truncate(position);
+    position_ = position;
+}
 std::span<const float> Model::step(std::size_t token,bool need_logits) {
     if(token>=config_.vocab) throw std::invalid_argument("Token outside vocabulary");
     if(position_>=capacity_) throw std::length_error("Model context is full");

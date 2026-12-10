@@ -86,6 +86,18 @@ void test() {
             throw std::runtime_error("Capacity overflow accepted");
         } catch(const std::length_error&) {}
         require(cache.length(1)==18,"Capacity error changed cache position");
+        {
+            Allocations scope;
+            for (unsigned pass=0;pass<12;++pass) {
+                cache.truncate(15);
+                for (unsigned p=15;p<18;++p) {
+                    cache.append(0,key,key);
+                    cache.append(1,key,value);
+                }
+                cache.attend(1,1,query,scratch,out);
+            }
+        }
+        require(allocation_calls==0,"KV rewind/reappend allocated");
         cache.reset();
         value[4]=0;
         cache.append(1,key,value);
