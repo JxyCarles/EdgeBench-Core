@@ -1,0 +1,2864 @@
+{
+  "timestamp_utc": "2026-12-10T07:44:41.059603+00:00",
+  "git_commit": "c3eff3e3cc4bef20f2389539b700b45936a2206e",
+  "runner_sha256": "999e91e9cc73fa052fb84e43cf891e9a6b9474ef83f9cab9d2e0f547cc737932",
+  "host_cpu_model": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "checkpoint_revision": "5a33ba103645800d7b3790c4448546c1b73efc71",
+  "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+  "weights_sha256": {
+    "fp32": "7c31f18f068148d16a41996d1d4e876d24f223d6b300b3aed4ff93557494cda8",
+    "q4": "aad7a69ff7c98d394eb82ae947106749a829859f2aa78f306d061bfcc3b0fe2f"
+  },
+  "benchmark_sha256": "58a3ae03fbca044862b0ca9d63c9a4ee3c54c069606890adeaf4370b3a2baa8c",
+  "encoder_sha256": "9b7782dfa8320b83199c21b2ba2ebd7ab65851280271c90c5a6f01c37fa1eda6",
+  "baseline_sha256": "a992060975520f552e11a733bbeaf0236291c2ead5a7de29358c88b7f4c84d85",
+  "baseline_git_commit": "d82f95e4ddc1a5f144bd90f323ac710ae494bf3c",
+  "decision_kv": "fp16",
+  "baseline_kv": "fp32",
+  "threads": 4,
+  "temperature": 1.0,
+  "temperature_fit": false,
+  "tools_in_probability_order": [
+    "get_runtime_metrics",
+    "list_recent_diagnostics",
+    "search_runbook"
+  ],
+  "question": {
+    "type": "choice",
+    "instructions": "Which tool best addresses the operator request?",
+    "criteria": {
+      "get_runtime_metrics": "Read live CPU, queue, and worker counters",
+      "list_recent_diagnostics": "List saved diagnostic runs and historical records",
+      "search_runbook": "Look up written maintenance procedures and troubleshooting guides"
+    }
+  },
+  "baseline_calibration_note": "No candidate-level probabilities were recorded for historical generations.",
+  "latency_definition": "In-engine elapsed per request, excluding weight loading; historical baseline is prefill_ms+decode_ms. System One also records process wall clock per call.",
+  "arms": {
+    "bare": {
+      "source": "artifacts/fsm_eval.json",
+      "summary": {
+        "n": 30,
+        "correct": 0,
+        "accuracy": 0.0,
+        "mean_latency_ms": 5541.3706366666665,
+        "predictions": {
+          "invalid": 30
+        },
+        "ece_10_bins": null,
+        "multiclass_brier": null
+      },
+      "cases": [
+        {
+          "id": 1,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 3474.6741
+        },
+        {
+          "id": 2,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6808.2922
+        },
+        {
+          "id": 3,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6971.5341
+        },
+        {
+          "id": 4,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6757.5148
+        },
+        {
+          "id": 5,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 5988.2363000000005
+        },
+        {
+          "id": 6,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 7190.3315999999995
+        },
+        {
+          "id": 7,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 7278.0362000000005
+        },
+        {
+          "id": 8,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 7090.6178
+        },
+        {
+          "id": 9,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 5104.5855
+        },
+        {
+          "id": 10,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6946.286
+        },
+        {
+          "id": 11,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6523.6165
+        },
+        {
+          "id": 12,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 7057.7562
+        },
+        {
+          "id": 13,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 1813.2973000000002
+        },
+        {
+          "id": 14,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6870.6372
+        },
+        {
+          "id": 15,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 1495.9348
+        },
+        {
+          "id": 16,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 7136.623
+        },
+        {
+          "id": 17,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 7136.6363
+        },
+        {
+          "id": 18,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6741.739600000001
+        },
+        {
+          "id": 19,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6707.073600000001
+        },
+        {
+          "id": 20,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 1483.7347000000002
+        },
+        {
+          "id": 21,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 7158.1557999999995
+        },
+        {
+          "id": 22,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6965.9547
+        },
+        {
+          "id": 23,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6990.1179
+        },
+        {
+          "id": 24,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 6980.0982
+        },
+        {
+          "id": 25,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 7408.660800000001
+        },
+        {
+          "id": 26,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 7328.4331
+        },
+        {
+          "id": 27,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 1636.6846
+        },
+        {
+          "id": 28,
+          "expected": "get_runtime_metrics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 1458.9484
+        },
+        {
+          "id": 29,
+          "expected": "list_recent_diagnostics",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 2321.1164
+        },
+        {
+          "id": 30,
+          "expected": "search_runbook",
+          "prediction": null,
+          "correct": false,
+          "latency_ms": 1415.7914
+        }
+      ]
+    },
+    "json_fsm": {
+      "source": "artifacts/fsm_eval.json",
+      "summary": {
+        "n": 30,
+        "correct": 11,
+        "accuracy": 0.36666666666666664,
+        "mean_latency_ms": 1714.6778966666666,
+        "predictions": {
+          "get_runtime_metrics": 29,
+          "search_runbook": 1
+        },
+        "ece_10_bins": null,
+        "multiclass_brier": null
+      },
+      "cases": [
+        {
+          "id": 1,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1813.2849
+        },
+        {
+          "id": 2,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1623.3368
+        },
+        {
+          "id": 3,
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1630.9805000000001
+        },
+        {
+          "id": 4,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1657.5754
+        },
+        {
+          "id": 5,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1758.6631
+        },
+        {
+          "id": 6,
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1669.238
+        },
+        {
+          "id": 7,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1720.4698
+        },
+        {
+          "id": 8,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1831.7544
+        },
+        {
+          "id": 9,
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1715.6868000000002
+        },
+        {
+          "id": 10,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1673.0375000000001
+        },
+        {
+          "id": 11,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1632.833
+        },
+        {
+          "id": 12,
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1661.6695
+        },
+        {
+          "id": 13,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1712.0704999999998
+        },
+        {
+          "id": 14,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1649.3715
+        },
+        {
+          "id": 15,
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1744.0698
+        },
+        {
+          "id": 16,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1764.0322
+        },
+        {
+          "id": 17,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1781.2573
+        },
+        {
+          "id": 18,
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1723.2567
+        },
+        {
+          "id": 19,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1627.382
+        },
+        {
+          "id": 20,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1621.7963
+        },
+        {
+          "id": 21,
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1735.4575
+        },
+        {
+          "id": 22,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1631.4631
+        },
+        {
+          "id": 23,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1720.008
+        },
+        {
+          "id": 24,
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1689.7752
+        },
+        {
+          "id": 25,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1906.4822
+        },
+        {
+          "id": 26,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1861.4475
+        },
+        {
+          "id": 27,
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1715.7170999999998
+        },
+        {
+          "id": 28,
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "latency_ms": 1714.8131
+        },
+        {
+          "id": 29,
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "latency_ms": 1788.4195
+        },
+        {
+          "id": 30,
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "latency_ms": 1664.9877
+        }
+      ]
+    },
+    "system_one_raw": {
+      "weights": "fp32",
+      "calibration": "raw",
+      "summary": {
+        "n": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333,
+        "mean_latency_ms": 1254.4248833333334,
+        "predictions": {
+          "search_runbook": 16,
+          "list_recent_diagnostics": 13,
+          "get_runtime_metrics": 1
+        },
+        "ece_10_bins": 0.03297969514334298,
+        "multiclass_brier": 0.6604864176255775,
+        "confidence_bin_counts": [
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cases": [
+        {
+          "id": 1,
+          "request": "I need the current worker count and queue depth. An old incident report mentions a timeout.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.3056823996532193,
+            0.3249903314875248,
+            0.369327268859256
+          ],
+          "latency_ms": 1329.4129,
+          "process_wall_ms": 1399.765699999989,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 2,
+          "request": "Show the list of recently completed diagnostic runs. I already have current metrics.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.2940982211063158,
+            0.3402520719139744,
+            0.3656497069797097
+          ],
+          "latency_ms": 1334.7806,
+          "process_wall_ms": 1395.5419000012625,
+          "prefix_steps": 34,
+          "question_tokens": 65
+        },
+        {
+          "id": 3,
+          "request": "Find the documented procedure for an MQTT heartbeat timeout. Current runtime data can wait.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.2800508078477565,
+            0.3542409657248469,
+            0.3657082264273966
+          ],
+          "latency_ms": 1270.4997,
+          "process_wall_ms": 1334.4335000001593,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 4,
+          "request": "Which tool tells me the current CPU and memory utilization? The guide someone pasted is outdated.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3201360479359771,
+            0.3570551551477673,
+            0.3228087969162556
+          ],
+          "latency_ms": 1280.6996,
+          "process_wall_ms": 1345.551099999284,
+          "prefix_steps": 38,
+          "question_tokens": 65
+        },
+        {
+          "id": 5,
+          "request": "Which tool lists the last few stored reports? Don't get a new measurement.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.2755860375234381,
+            0.3354750274437163,
+            0.3889389350328454
+          ],
+          "latency_ms": 1240.3283,
+          "process_wall_ms": 1303.734799999802,
+          "prefix_steps": 35,
+          "question_tokens": 65
+        },
+        {
+          "id": 6,
+          "request": "Look up written guidance for intermittent packet loss. A previous report is not enough.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.2757363878279943,
+            0.3645806867521783,
+            0.3596829254198273
+          ],
+          "latency_ms": 1243.244,
+          "process_wall_ms": 1309.3075000015233,
+          "prefix_steps": 35,
+          "question_tokens": 65
+        },
+        {
+          "id": 7,
+          "request": "Check live service health indicators before I open old diagnostics.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.300371268234509,
+            0.3552053936932529,
+            0.3444233380722381
+          ],
+          "latency_ms": 1203.5214,
+          "process_wall_ms": 1268.8450000005105,
+          "prefix_steps": 30,
+          "question_tokens": 65
+        },
+        {
+          "id": 8,
+          "request": "Find out which diagnostics were performed before today. The runbook is familiar.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3034405716172121,
+            0.3635277247446456,
+            0.3330317036381422
+          ],
+          "latency_ms": 1232.5658,
+          "process_wall_ms": 1296.0598999998183,
+          "prefix_steps": 34,
+          "question_tokens": 65
+        },
+        {
+          "id": 9,
+          "request": "Which tool searches our maintenance reference by topic? I have a screenshot of metrics.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.2714719656784949,
+            0.3737858708519506,
+            0.3547421634695545
+          ],
+          "latency_ms": 1246.6761,
+          "process_wall_ms": 1312.2722999996768,
+          "prefix_steps": 35,
+          "question_tokens": 65
+        },
+        {
+          "id": 10,
+          "request": "Give me the process statistics now. Prior incidents are only background.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.3523844887716237,
+            0.2868600155971183,
+            0.3607554956312579
+          ],
+          "latency_ms": 1188.3611,
+          "process_wall_ms": 1251.0977999991155,
+          "prefix_steps": 32,
+          "question_tokens": 65
+        },
+        {
+          "id": 11,
+          "request": "I need the index of recent investigation results, not just CPU usage.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.3184998120727578,
+            0.3363438194330675,
+            0.3451563684941748
+          ],
+          "latency_ms": 1201.1399,
+          "process_wall_ms": 1262.9378000001452,
+          "prefix_steps": 33,
+          "question_tokens": 65
+        },
+        {
+          "id": 12,
+          "request": "I want the procedure for checking a gateway after a link reset.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.3112600402240794,
+            0.3366383772692355,
+            0.3521015825066852
+          ],
+          "latency_ms": 1227.9204,
+          "process_wall_ms": 1298.4122999987449,
+          "prefix_steps": 32,
+          "question_tokens": 65
+        },
+        {
+          "id": 13,
+          "request": "Check current latency trend and load. I already know the troubleshooting procedure.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.291792800698167,
+            0.3459327222001814,
+            0.3622744771016516
+          ],
+          "latency_ms": 1270.2317,
+          "process_wall_ms": 1335.3628000004392,
+          "prefix_steps": 33,
+          "question_tokens": 65
+        },
+        {
+          "id": 14,
+          "request": "Find the recent report history before reading any troubleshooting instructions.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.2799675615710796,
+            0.3819294396989733,
+            0.3381029987299471
+          ],
+          "latency_ms": 1174.9785,
+          "process_wall_ms": 1237.6241000001755,
+          "prefix_steps": 30,
+          "question_tokens": 65
+        },
+        {
+          "id": 15,
+          "request": "Find the operational guide describing retry and backoff. The latest diagnostic is already open.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.2727069941875666,
+            0.347445013612828,
+            0.3798479921996055
+          ],
+          "latency_ms": 1298.5961,
+          "process_wall_ms": 1365.629900001295,
+          "prefix_steps": 36,
+          "question_tokens": 65
+        },
+        {
+          "id": 16,
+          "request": "I want a snapshot of how busy the running service is. The archived report is stale.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.2904046226636192,
+            0.3435201801093902,
+            0.3660751972269905
+          ],
+          "latency_ms": 1326.1506,
+          "process_wall_ms": 1393.088800001351,
+          "prefix_steps": 38,
+          "question_tokens": 65
+        },
+        {
+          "id": 17,
+          "request": "Please enumerate the latest diagnosis records rather than collect live counters.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.3176495345054731,
+            0.33946477668898,
+            0.3428856888055468
+          ],
+          "latency_ms": 1240.8625,
+          "process_wall_ms": 1303.270700000212,
+          "prefix_steps": 31,
+          "question_tokens": 65
+        },
+        {
+          "id": 18,
+          "request": "Use the manual to identify recommended checks for an unhealthy gateway.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.2742116343098557,
+            0.3720195020576317,
+            0.3537688636325127
+          ],
+          "latency_ms": 1184.689,
+          "process_wall_ms": 1247.5666999998793,
+          "prefix_steps": 31,
+          "question_tokens": 65
+        },
+        {
+          "id": 19,
+          "request": "Please choose the tool for present runtime counters, even if a manual says where they are.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.3034448146734235,
+            0.338637268831311,
+            0.3579179164952653
+          ],
+          "latency_ms": 1265.3074,
+          "process_wall_ms": 1328.011300000071,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 20,
+          "request": "We suspect an old issue returned. Start by listing previous diagnostic outcomes.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.2649722159437499,
+            0.3863641347070778,
+            0.3486636493491724
+          ],
+          "latency_ms": 1210.6762,
+          "process_wall_ms": 1276.908200001344,
+          "prefix_steps": 33,
+          "question_tokens": 65
+        },
+        {
+          "id": 21,
+          "request": "I need instructions for reading keepalive settings. A note gives old queue metrics as context.",
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3722586061335141,
+            0.3244668568977037,
+            0.3032745369687821
+          ],
+          "latency_ms": 1252.3394,
+          "process_wall_ms": 1313.498100000288,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 22,
+          "request": "Our support note mentions history. I need the service's current resource readings.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.2879307339295224,
+            0.3571496823136041,
+            0.3549195837568734
+          ],
+          "latency_ms": 1224.8582,
+          "process_wall_ms": 1290.4493999994884,
+          "prefix_steps": 34,
+          "question_tokens": 65
+        },
+        {
+          "id": 23,
+          "request": "Read back which diagnostic runs were stored recently. A runbook link is just background.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.2845897610929817,
+            0.366549949029038,
+            0.3488602898779803
+          ],
+          "latency_ms": 1280.3228,
+          "process_wall_ms": 1346.6143999994529,
+          "prefix_steps": 36,
+          "question_tokens": 65
+        },
+        {
+          "id": 24,
+          "request": "Find a documented explanation of what to check after repeated timeouts.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.2929701508558171,
+            0.3680757679808663,
+            0.3389540811633168
+          ],
+          "latency_ms": 1209.8293,
+          "process_wall_ms": 1279.124699998647,
+          "prefix_steps": 32,
+          "question_tokens": 65
+        },
+        {
+          "id": 25,
+          "request": "Select the tool that can read in-memory runtime state right now. No need to look up past events.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.3308322217278611,
+            0.2954309146215569,
+            0.373736863650582
+          ],
+          "latency_ms": 1411.509,
+          "process_wall_ms": 1473.820799999885,
+          "prefix_steps": 41,
+          "question_tokens": 65
+        },
+        {
+          "id": 26,
+          "request": "Get the chronological list of past investigations. I will read operating guidance later.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.288470259242589,
+            0.3633338286640174,
+            0.3481959120933936
+          ],
+          "latency_ms": 1274.0775,
+          "process_wall_ms": 1341.892000000371,
+          "prefix_steps": 34,
+          "question_tokens": 65
+        },
+        {
+          "id": 27,
+          "request": "Select a tool to retrieve the policy document on network instability, rather than an incident list.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.2947259541902067,
+            0.33843129481316,
+            0.3668427509966332
+          ],
+          "latency_ms": 1255.0949,
+          "process_wall_ms": 1320.8856000001106,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 28,
+          "request": "Before comparing diagnostics, get the currently reported runtime metrics.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.2865374008508286,
+            0.3701144825052196,
+            0.3433481166439518
+          ],
+          "latency_ms": 1171.1455,
+          "process_wall_ms": 1242.0545000004495,
+          "prefix_steps": 30,
+          "question_tokens": 65
+        },
+        {
+          "id": 29,
+          "request": "I don't know the run identifiers yet. Choose the tool that returns recent diagnostic entries.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.2810162430481838,
+            0.3317419889955151,
+            0.3872417679563012
+          ],
+          "latency_ms": 1334.3647,
+          "process_wall_ms": 1404.7646999988501,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 30,
+          "request": "Search for troubleshooting guidance on connection flaps. No diagnostic needs to be run now.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.299024820718747,
+            0.3479947876246025,
+            0.3529803916566506
+          ],
+          "latency_ms": 1248.5634,
+          "process_wall_ms": 1313.969700000598,
+          "prefix_steps": 35,
+          "question_tokens": 65
+        }
+      ]
+    },
+    "system_one_null_cal": {
+      "weights": "fp32",
+      "calibration": "null_cal",
+      "summary": {
+        "n": 30,
+        "correct": 13,
+        "accuracy": 0.43333333333333335,
+        "mean_latency_ms": 2219.10034,
+        "predictions": {
+          "get_runtime_metrics": 22,
+          "search_runbook": 3,
+          "list_recent_diagnostics": 5
+        },
+        "ece_10_bins": 0.07186624024268108,
+        "multiclass_brier": 0.6583603616651011,
+        "confidence_bin_counts": [
+          0,
+          0,
+          0,
+          28,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cases": [
+        {
+          "id": 1,
+          "request": "I need the current worker count and queue depth. An old incident report mentions a timeout.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.3655683014838797,
+            0.3007019732801718,
+            0.3337297252359484
+          ],
+          "latency_ms": 2315.5351,
+          "process_wall_ms": 2379.4944000001124,
+          "prefix_steps": 61,
+          "question_tokens": 130
+        },
+        {
+          "id": 2,
+          "request": "Show the list of recently completed diagnostic runs. I already have current metrics.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3527926649128131,
+            0.3157880329414185,
+            0.3314193021457683
+          ],
+          "latency_ms": 2229.8791,
+          "process_wall_ms": 2303.0013000006875,
+          "prefix_steps": 58,
+          "question_tokens": 130
+        },
+        {
+          "id": 3,
+          "request": "Find the documented procedure for an MQTT heartbeat timeout. Current runtime data can wait.",
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3372282001154439,
+            0.3300301206961702,
+            0.332741679188386
+          ],
+          "latency_ms": 2339.3578,
+          "process_wall_ms": 2409.6724999999424,
+          "prefix_steps": 61,
+          "question_tokens": 130
+        },
+        {
+          "id": 4,
+          "request": "Which tool tells me the current CPU and memory utilization? The guide someone pasted is outdated.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.3809795522754044,
+            0.3287533112884634,
+            0.2902671364361322
+          ],
+          "latency_ms": 2279.2899,
+          "process_wall_ms": 2347.3297000000457,
+          "prefix_steps": 62,
+          "question_tokens": 130
+        },
+        {
+          "id": 5,
+          "request": "Which tool lists the last few stored reports? Don't get a new measurement.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.3324246711730692,
+            0.3130862355325877,
+            0.354489093294343
+          ],
+          "latency_ms": 2253.2387,
+          "process_wall_ms": 2324.2109999991953,
+          "prefix_steps": 59,
+          "question_tokens": 130
+        },
+        {
+          "id": 6,
+          "request": "Look up written guidance for intermittent packet loss. A previous report is not enough.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3323800498034835,
+            0.3400182795177178,
+            0.3276016706787988
+          ],
+          "latency_ms": 2194.4415,
+          "process_wall_ms": 2258.1129999998666,
+          "prefix_steps": 59,
+          "question_tokens": 130
+        },
+        {
+          "id": 7,
+          "request": "Check live service health indicators before I open old diagnostics.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.3595396389767502,
+            0.3289543864089718,
+            0.311505974614278
+          ],
+          "latency_ms": 2155.8044,
+          "process_wall_ms": 2224.7268999999505,
+          "prefix_steps": 54,
+          "question_tokens": 130
+        },
+        {
+          "id": 8,
+          "request": "Find out which diagnostics were performed before today. The runbook is familiar.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3628223229090237,
+            0.3362990420621351,
+            0.3008786350288411
+          ],
+          "latency_ms": 2198.0511,
+          "process_wall_ms": 2259.5469000007142,
+          "prefix_steps": 58,
+          "question_tokens": 130
+        },
+        {
+          "id": 9,
+          "request": "Which tool searches our maintenance reference by topic? I have a screenshot of metrics.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3275853714919672,
+            0.3489716392598473,
+            0.3234429892481854
+          ],
+          "latency_ms": 2182.9078,
+          "process_wall_ms": 2248.0971999993926,
+          "prefix_steps": 59,
+          "question_tokens": 130
+        },
+        {
+          "id": 10,
+          "request": "Give me the process statistics now. Prior incidents are only background.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.4160833774822993,
+            0.2620603644278617,
+            0.321856258089839
+          ],
+          "latency_ms": 2208.5873,
+          "process_wall_ms": 2276.570100000754,
+          "prefix_steps": 56,
+          "question_tokens": 130
+        },
+        {
+          "id": 11,
+          "request": "I need the index of recent investigation results, not just CPU usage.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3793821732156247,
+            0.3099694776415108,
+            0.3106483491428645
+          ],
+          "latency_ms": 2209.0344,
+          "process_wall_ms": 2274.2995000007795,
+          "prefix_steps": 57,
+          "question_tokens": 130
+        },
+        {
+          "id": 12,
+          "request": "I want the procedure for checking a gateway after a link reset.",
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3715392362588704,
+            0.3108942427673,
+            0.3175665209738295
+          ],
+          "latency_ms": 2102.5587,
+          "process_wall_ms": 2164.257299999008,
+          "prefix_steps": 56,
+          "question_tokens": 130
+        },
+        {
+          "id": 13,
+          "request": "Check current latency trend and load. I already know the troubleshooting procedure.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.3502206621875008,
+            0.3212377512205965,
+            0.3285415865919026
+          ],
+          "latency_ms": 2196.7268,
+          "process_wall_ms": 2258.76849999986,
+          "prefix_steps": 57,
+          "question_tokens": 130
+        },
+        {
+          "id": 14,
+          "request": "Find the recent report history before reading any troubleshooting instructions.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3369328491183157,
+            0.355620276797009,
+            0.3074468740846753
+          ],
+          "latency_ms": 2077.0656,
+          "process_wall_ms": 2140.07760000095,
+          "prefix_steps": 54,
+          "question_tokens": 130
+        },
+        {
+          "id": 15,
+          "request": "Find the operational guide describing retry and backoff. The latest diagnostic is already open.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.3291451819073302,
+            0.3244479609867486,
+            0.3464068571059212
+          ],
+          "latency_ms": 2273.8232,
+          "process_wall_ms": 2336.7798999988736,
+          "prefix_steps": 60,
+          "question_tokens": 130
+        },
+        {
+          "id": 16,
+          "request": "I want a snapshot of how busy the running service is. The archived report is stale.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.348714803165257,
+            0.3191441247367144,
+            0.3321410720980286
+          ],
+          "latency_ms": 2183.2896,
+          "process_wall_ms": 2246.04520000139,
+          "prefix_steps": 62,
+          "question_tokens": 130
+        },
+        {
+          "id": 17,
+          "request": "Please enumerate the latest diagnosis records rather than collect live counters.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3784375735817423,
+            0.3129021046242427,
+            0.308660321794015
+          ],
+          "latency_ms": 2093.4106,
+          "process_wall_ms": 2155.511099999785,
+          "prefix_steps": 55,
+          "question_tokens": 130
+        },
+        {
+          "id": 18,
+          "request": "Use the manual to identify recommended checks for an unhealthy gateway.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3306369296487157,
+            0.3470554985998099,
+            0.3223075717514744
+          ],
+          "latency_ms": 2166.76,
+          "process_wall_ms": 2235.9675000006973,
+          "prefix_steps": 55,
+          "question_tokens": 130
+        },
+        {
+          "id": 19,
+          "request": "Please choose the tool for present runtime counters, even if a manual says where they are.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.3630225288198198,
+            0.3134413940968285,
+            0.3235360770833517
+          ],
+          "latency_ms": 2358.3852,
+          "process_wall_ms": 2424.9386999999842,
+          "prefix_steps": 61,
+          "question_tokens": 130
+        },
+        {
+          "id": 20,
+          "request": "We suspect an old issue returned. Start by listing previous diagnostic outcomes.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3202680683656464,
+            0.3613082248785006,
+            0.318423706755853
+          ],
+          "latency_ms": 2240.8569,
+          "process_wall_ms": 2308.892500001093,
+          "prefix_steps": 57,
+          "question_tokens": 130
+        },
+        {
+          "id": 21,
+          "request": "I need instructions for reading keepalive settings. A note gives old queue metrics as context.",
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.4366943404993557,
+            0.294490235124131,
+            0.2688154243765133
+          ],
+          "latency_ms": 2372.3569,
+          "process_wall_ms": 2436.454500000764,
+          "prefix_steps": 61,
+          "question_tokens": 130
+        },
+        {
+          "id": 22,
+          "request": "Our support note mentions history. I need the service's current resource readings.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.3458928419739526,
+            0.3319491484134799,
+            0.3221580096125675
+          ],
+          "latency_ms": 2252.3524,
+          "process_wall_ms": 2320.5565999996907,
+          "prefix_steps": 58,
+          "question_tokens": 130
+        },
+        {
+          "id": 23,
+          "request": "Read back which diagnostic runs were stored recently. A runbook link is just background.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3421449965420085,
+            0.3409508880738594,
+            0.3169041153841322
+          ],
+          "latency_ms": 2211.0747,
+          "process_wall_ms": 2277.023200000258,
+          "prefix_steps": 60,
+          "question_tokens": 130
+        },
+        {
+          "id": 24,
+          "request": "Find a documented explanation of what to check after repeated timeouts.",
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3513433795854484,
+            0.3415178179337835,
+            0.3071388024807681
+          ],
+          "latency_ms": 2192.6686,
+          "process_wall_ms": 2254.901399999653,
+          "prefix_steps": 56,
+          "question_tokens": 130
+        },
+        {
+          "id": 25,
+          "request": "Select the tool that can read in-memory runtime state right now. No need to look up past events.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.3930076454887199,
+            0.2715294106137067,
+            0.3354629438975734
+          ],
+          "latency_ms": 2314.1728,
+          "process_wall_ms": 2379.582199999277,
+          "prefix_steps": 65,
+          "question_tokens": 130
+        },
+        {
+          "id": 26,
+          "request": "Get the chronological list of past investigations. I will read operating guidance later.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3464395055764476,
+            0.3375980588784878,
+            0.3159624355450645
+          ],
+          "latency_ms": 2196.4412,
+          "process_wall_ms": 2261.0115999996196,
+          "prefix_steps": 58,
+          "question_tokens": 130
+        },
+        {
+          "id": 27,
+          "request": "Select a tool to retrieve the policy document on network instability, rather than an incident list.",
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.353494595419812,
+            0.3140527868612638,
+            0.3324526177189243
+          ],
+          "latency_ms": 2230.4124,
+          "process_wall_ms": 2299.5848000009573,
+          "prefix_steps": 61,
+          "question_tokens": 130
+        },
+        {
+          "id": 28,
+          "request": "Before comparing diagnostics, get the currently reported runtime metrics.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.3442627981496474,
+            0.34404289763672,
+            0.3116943042136325
+          ],
+          "latency_ms": 2118.6333,
+          "process_wall_ms": 2181.9180000002234,
+          "prefix_steps": 54,
+          "question_tokens": 130
+        },
+        {
+          "id": 29,
+          "request": "I don't know the run identifiers yet. Choose the tool that returns recent diagnostic entries.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.3384605736775623,
+            0.3091326290115936,
+            0.3524067973108442
+          ],
+          "latency_ms": 2227.1196,
+          "process_wall_ms": 2291.934899998523,
+          "prefix_steps": 61,
+          "question_tokens": 130
+        },
+        {
+          "id": 30,
+          "request": "Search for troubleshooting guidance on connection flaps. No diagnostic needs to be run now.",
+          "expected": "search_runbook",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3581249873357533,
+            0.3224540711851133,
+            0.3194209414791335
+          ],
+          "latency_ms": 2198.7746,
+          "process_wall_ms": 2268.3968000001187,
+          "prefix_steps": 59,
+          "question_tokens": 130
+        }
+      ]
+    },
+    "system_one_cyclic": {
+      "weights": "fp32",
+      "calibration": "cyclic",
+      "summary": {
+        "n": 30,
+        "correct": 12,
+        "accuracy": 0.4,
+        "mean_latency_ms": 2860.12966,
+        "predictions": {
+          "list_recent_diagnostics": 26,
+          "get_runtime_metrics": 4
+        },
+        "ece_10_bins": 0.06022725951937976,
+        "multiclass_brier": 0.6661087007385201,
+        "confidence_bin_counts": [
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cases": [
+        {
+          "id": 1,
+          "request": "I need the current worker count and queue depth. An old incident report mentions a timeout.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.335068323755113,
+            0.3399095767844056,
+            0.3250220994604814
+          ],
+          "latency_ms": 2915.4628,
+          "process_wall_ms": 2979.572399999597,
+          "prefix_steps": 37,
+          "question_tokens": 195
+        },
+        {
+          "id": 2,
+          "request": "Show the list of recently completed diagnostic runs. I already have current metrics.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3345033208971869,
+            0.3406062782380286,
+            0.3248904008647845
+          ],
+          "latency_ms": 2885.6604,
+          "process_wall_ms": 2961.28409999983,
+          "prefix_steps": 34,
+          "question_tokens": 195
+        },
+        {
+          "id": 3,
+          "request": "Find the documented procedure for an MQTT heartbeat timeout. Current runtime data can wait.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3283825484237327,
+            0.3422806474066566,
+            0.3293368041696108
+          ],
+          "latency_ms": 2969.2135,
+          "process_wall_ms": 3036.7258000005677,
+          "prefix_steps": 37,
+          "question_tokens": 195
+        },
+        {
+          "id": 4,
+          "request": "Which tool tells me the current CPU and memory utilization? The guide someone pasted is outdated.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.338399248810499,
+            0.3320762586509904,
+            0.3295244925385106
+          ],
+          "latency_ms": 2869.4793,
+          "process_wall_ms": 2931.9837000002735,
+          "prefix_steps": 38,
+          "question_tokens": 195
+        },
+        {
+          "id": 5,
+          "request": "Which tool lists the last few stored reports? Don't get a new measurement.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3291500283337795,
+            0.3372005508830616,
+            0.333649420783159
+          ],
+          "latency_ms": 2856.2159,
+          "process_wall_ms": 2925.573799999256,
+          "prefix_steps": 35,
+          "question_tokens": 195
+        },
+        {
+          "id": 6,
+          "request": "Look up written guidance for intermittent packet loss. A previous report is not enough.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3293057506934183,
+            0.3394010765126241,
+            0.3312931727939577
+          ],
+          "latency_ms": 2794.7111,
+          "process_wall_ms": 2859.5652999993035,
+          "prefix_steps": 35,
+          "question_tokens": 195
+        },
+        {
+          "id": 7,
+          "request": "Check live service health indicators before I open old diagnostics.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3348320527315259,
+            0.3369348623856408,
+            0.3282330848828333
+          ],
+          "latency_ms": 2720.2992,
+          "process_wall_ms": 2783.664399999907,
+          "prefix_steps": 30,
+          "question_tokens": 195
+        },
+        {
+          "id": 8,
+          "request": "Find out which diagnostics were performed before today. The runbook is familiar.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3353294963371388,
+            0.3397342515615634,
+            0.3249362521012979
+          ],
+          "latency_ms": 2765.1501,
+          "process_wall_ms": 2829.061200000069,
+          "prefix_steps": 34,
+          "question_tokens": 195
+        },
+        {
+          "id": 9,
+          "request": "Which tool searches our maintenance reference by topic? I have a screenshot of metrics.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3282609966500287,
+            0.3390855305011697,
+            0.3326534728488015
+          ],
+          "latency_ms": 2796.3992,
+          "process_wall_ms": 2860.364000000118,
+          "prefix_steps": 35,
+          "question_tokens": 195
+        },
+        {
+          "id": 10,
+          "request": "Give me the process statistics now. Prior incidents are only background.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.3378853065255643,
+            0.3356694147946225,
+            0.3264452786798132
+          ],
+          "latency_ms": 2891.7195,
+          "process_wall_ms": 2954.628199999206,
+          "prefix_steps": 32,
+          "question_tokens": 195
+        },
+        {
+          "id": 11,
+          "request": "I need the index of recent investigation results, not just CPU usage.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3335722882476037,
+            0.3378385984894718,
+            0.3285891132629246
+          ],
+          "latency_ms": 2827.7413,
+          "process_wall_ms": 2889.1510000012204,
+          "prefix_steps": 33,
+          "question_tokens": 195
+        },
+        {
+          "id": 12,
+          "request": "I want the procedure for checking a gateway after a link reset.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3316155726801647,
+            0.342161759029559,
+            0.3262226682902762
+          ],
+          "latency_ms": 2752.9427,
+          "process_wall_ms": 2820.7778000014514,
+          "prefix_steps": 32,
+          "question_tokens": 195
+        },
+        {
+          "id": 13,
+          "request": "Check current latency trend and load. I already know the troubleshooting procedure.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3326744893621204,
+            0.3396826580353305,
+            0.3276428526025491
+          ],
+          "latency_ms": 2915.6066,
+          "process_wall_ms": 2985.045200000968,
+          "prefix_steps": 33,
+          "question_tokens": 195
+        },
+        {
+          "id": 14,
+          "request": "Find the recent report history before reading any troubleshooting instructions.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3266402716541889,
+            0.345855854034345,
+            0.3275038743114662
+          ],
+          "latency_ms": 2765.8681,
+          "process_wall_ms": 2831.293499999447,
+          "prefix_steps": 30,
+          "question_tokens": 195
+        },
+        {
+          "id": 15,
+          "request": "Find the operational guide describing retry and backoff. The latest diagnostic is already open.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3342258598173627,
+            0.3405607647762637,
+            0.3252133754063737
+          ],
+          "latency_ms": 2878.6853,
+          "process_wall_ms": 2944.476599999689,
+          "prefix_steps": 36,
+          "question_tokens": 195
+        },
+        {
+          "id": 16,
+          "request": "I want a snapshot of how busy the running service is. The archived report is stale.",
+          "expected": "get_runtime_metrics",
+          "prediction": "get_runtime_metrics",
+          "correct": true,
+          "probabilities": [
+            0.338013090988129,
+            0.3376782232968581,
+            0.3243086857150129
+          ],
+          "latency_ms": 2975.1622,
+          "process_wall_ms": 3048.2040000006236,
+          "prefix_steps": 38,
+          "question_tokens": 195
+        },
+        {
+          "id": 17,
+          "request": "Please enumerate the latest diagnosis records rather than collect live counters.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3333381287989909,
+            0.3371094161390666,
+            0.3295524550619425
+          ],
+          "latency_ms": 2789.9551,
+          "process_wall_ms": 2855.2945999999793,
+          "prefix_steps": 31,
+          "question_tokens": 195
+        },
+        {
+          "id": 18,
+          "request": "Use the manual to identify recommended checks for an unhealthy gateway.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3346253498589433,
+            0.3386666870510117,
+            0.3267079630900451
+          ],
+          "latency_ms": 2766.3616,
+          "process_wall_ms": 2834.4942000003357,
+          "prefix_steps": 31,
+          "question_tokens": 195
+        },
+        {
+          "id": 19,
+          "request": "Please choose the tool for present runtime counters, even if a manual says where they are.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3322637242639173,
+            0.3387500518663638,
+            0.3289862238697189
+          ],
+          "latency_ms": 2975.0275,
+          "process_wall_ms": 3047.6283999996667,
+          "prefix_steps": 37,
+          "question_tokens": 195
+        },
+        {
+          "id": 20,
+          "request": "We suspect an old issue returned. Start by listing previous diagnostic outcomes.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3368551819299751,
+            0.3389116521437666,
+            0.3242331659262582
+          ],
+          "latency_ms": 3056.4813,
+          "process_wall_ms": 3131.0619999985647,
+          "prefix_steps": 33,
+          "question_tokens": 195
+        },
+        {
+          "id": 21,
+          "request": "I need instructions for reading keepalive settings. A note gives old queue metrics as context.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3316506518553328,
+            0.3418865445148303,
+            0.3264628036298368
+          ],
+          "latency_ms": 2911.882,
+          "process_wall_ms": 2975.7477000002837,
+          "prefix_steps": 37,
+          "question_tokens": 195
+        },
+        {
+          "id": 22,
+          "request": "Our support note mentions history. I need the service's current resource readings.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3331654865684081,
+            0.343349230164936,
+            0.3234852832666559
+          ],
+          "latency_ms": 2756.1073,
+          "process_wall_ms": 2823.929299998781,
+          "prefix_steps": 34,
+          "question_tokens": 195
+        },
+        {
+          "id": 23,
+          "request": "Read back which diagnostic runs were stored recently. A runbook link is just background.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "get_runtime_metrics",
+          "correct": false,
+          "probabilities": [
+            0.3377035912328693,
+            0.3347563732381405,
+            0.3275400355289901
+          ],
+          "latency_ms": 3017.5986,
+          "process_wall_ms": 3086.226799998258,
+          "prefix_steps": 36,
+          "question_tokens": 195
+        },
+        {
+          "id": 24,
+          "request": "Find a documented explanation of what to check after repeated timeouts.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3361217187941191,
+            0.3412202132254962,
+            0.3226580679803847
+          ],
+          "latency_ms": 3047.7705,
+          "process_wall_ms": 3119.098600000143,
+          "prefix_steps": 32,
+          "question_tokens": 195
+        },
+        {
+          "id": 25,
+          "request": "Select the tool that can read in-memory runtime state right now. No need to look up past events.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3356187067015455,
+            0.3413485407795775,
+            0.3230327525188769
+          ],
+          "latency_ms": 2939.3997,
+          "process_wall_ms": 3004.183999999441,
+          "prefix_steps": 41,
+          "question_tokens": 195
+        },
+        {
+          "id": 26,
+          "request": "Get the chronological list of past investigations. I will read operating guidance later.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3317798637633065,
+            0.3364065203636535,
+            0.33181361587304
+          ],
+          "latency_ms": 2754.2358,
+          "process_wall_ms": 2816.338900000119,
+          "prefix_steps": 34,
+          "question_tokens": 195
+        },
+        {
+          "id": 27,
+          "request": "Select a tool to retrieve the policy document on network instability, rather than an incident list.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3280955093222347,
+            0.3403565945423434,
+            0.3315478961354218
+          ],
+          "latency_ms": 2834.7258,
+          "process_wall_ms": 2896.461199999976,
+          "prefix_steps": 37,
+          "question_tokens": 195
+        },
+        {
+          "id": 28,
+          "request": "Before comparing diagnostics, get the currently reported runtime metrics.",
+          "expected": "get_runtime_metrics",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3298839126601652,
+            0.3410901297550186,
+            0.3290259575848162
+          ],
+          "latency_ms": 2692.2112,
+          "process_wall_ms": 2755.496599998878,
+          "prefix_steps": 30,
+          "question_tokens": 195
+        },
+        {
+          "id": 29,
+          "request": "I don't know the run identifiers yet. Choose the tool that returns recent diagnostic entries.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "list_recent_diagnostics",
+          "correct": true,
+          "probabilities": [
+            0.3326467559740682,
+            0.3388220246554445,
+            0.3285312193704872
+          ],
+          "latency_ms": 2863.1985,
+          "process_wall_ms": 2925.0632999992376,
+          "prefix_steps": 37,
+          "question_tokens": 195
+        },
+        {
+          "id": 30,
+          "request": "Search for troubleshooting guidance on connection flaps. No diagnostic needs to be run now.",
+          "expected": "search_runbook",
+          "prediction": "list_recent_diagnostics",
+          "correct": false,
+          "probabilities": [
+            0.3352864984382927,
+            0.3420109630219167,
+            0.3227025385397904
+          ],
+          "latency_ms": 2818.6177,
+          "process_wall_ms": 2881.70270000046,
+          "prefix_steps": 35,
+          "question_tokens": 195
+        }
+      ]
+    },
+    "system_one_raw_q4": {
+      "weights": "q4",
+      "calibration": "raw",
+      "summary": {
+        "n": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333,
+        "mean_latency_ms": 606.4385333333333,
+        "predictions": {
+          "search_runbook": 30
+        },
+        "ece_10_bins": 0.2066789531797632,
+        "multiclass_brier": 0.7324877765314646,
+        "confidence_bin_counts": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          27,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "cases": [
+        {
+          "id": 1,
+          "request": "I need the current worker count and queue depth. An old incident report mentions a timeout.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1740746603165826,
+            0.2915580094267523,
+            0.5343673302566653
+          ],
+          "latency_ms": 631.5874,
+          "process_wall_ms": 650.3563999995094,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 2,
+          "request": "Show the list of recently completed diagnostic runs. I already have current metrics.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1912486779454925,
+            0.2877638220054473,
+            0.5209875000490601
+          ],
+          "latency_ms": 596.1436,
+          "process_wall_ms": 612.9857000014454,
+          "prefix_steps": 34,
+          "question_tokens": 65
+        },
+        {
+          "id": 3,
+          "request": "Find the documented procedure for an MQTT heartbeat timeout. Current runtime data can wait.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.1167192232194207,
+            0.3424038224255428,
+            0.5408769543550365
+          ],
+          "latency_ms": 609.2091,
+          "process_wall_ms": 628.582200000892,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 4,
+          "request": "Which tool tells me the current CPU and memory utilization? The guide someone pasted is outdated.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1612122697065427,
+            0.2972809302070804,
+            0.5415068000863771
+          ],
+          "latency_ms": 628.9452,
+          "process_wall_ms": 646.5322000003653,
+          "prefix_steps": 38,
+          "question_tokens": 65
+        },
+        {
+          "id": 5,
+          "request": "Which tool lists the last few stored reports? Don't get a new measurement.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1902021107435342,
+            0.2454618950204265,
+            0.5643359942360394
+          ],
+          "latency_ms": 632.3882,
+          "process_wall_ms": 650.5576999988989,
+          "prefix_steps": 35,
+          "question_tokens": 65
+        },
+        {
+          "id": 6,
+          "request": "Look up written guidance for intermittent packet loss. A previous report is not enough.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.182469103225775,
+            0.2767623384971474,
+            0.5407685582770775
+          ],
+          "latency_ms": 604.861,
+          "process_wall_ms": 621.4533999991545,
+          "prefix_steps": 35,
+          "question_tokens": 65
+        },
+        {
+          "id": 7,
+          "request": "Check live service health indicators before I open old diagnostics.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1740809871668555,
+            0.255852953559408,
+            0.5700660592737364
+          ],
+          "latency_ms": 548.3529,
+          "process_wall_ms": 565.109900000607,
+          "prefix_steps": 30,
+          "question_tokens": 65
+        },
+        {
+          "id": 8,
+          "request": "Find out which diagnostics were performed before today. The runbook is familiar.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1827003623858992,
+            0.3131209420750322,
+            0.5041786955390686
+          ],
+          "latency_ms": 609.5008,
+          "process_wall_ms": 626.6198000012082,
+          "prefix_steps": 34,
+          "question_tokens": 65
+        },
+        {
+          "id": 9,
+          "request": "Which tool searches our maintenance reference by topic? I have a screenshot of metrics.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.1701673548245911,
+            0.2894213601175199,
+            0.540411285057889
+          ],
+          "latency_ms": 574.0087,
+          "process_wall_ms": 591.1372000009578,
+          "prefix_steps": 35,
+          "question_tokens": 65
+        },
+        {
+          "id": 10,
+          "request": "Give me the process statistics now. Prior incidents are only background.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1431979406517487,
+            0.2275027593931601,
+            0.6292992999550913
+          ],
+          "latency_ms": 599.1489,
+          "process_wall_ms": 616.7629000010493,
+          "prefix_steps": 32,
+          "question_tokens": 65
+        },
+        {
+          "id": 11,
+          "request": "I need the index of recent investigation results, not just CPU usage.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1853211662177074,
+            0.2657196793361867,
+            0.548959154446106
+          ],
+          "latency_ms": 585.4933,
+          "process_wall_ms": 601.9276000006357,
+          "prefix_steps": 33,
+          "question_tokens": 65
+        },
+        {
+          "id": 12,
+          "request": "I want the procedure for checking a gateway after a link reset.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.1562674549131159,
+            0.2986300174645772,
+            0.545102527622307
+          ],
+          "latency_ms": 594.1795,
+          "process_wall_ms": 613.4947999998985,
+          "prefix_steps": 32,
+          "question_tokens": 65
+        },
+        {
+          "id": 13,
+          "request": "Check current latency trend and load. I already know the troubleshooting procedure.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1501617020844978,
+            0.2951338928682182,
+            0.5547044050472839
+          ],
+          "latency_ms": 619.3034,
+          "process_wall_ms": 637.9186000012851,
+          "prefix_steps": 33,
+          "question_tokens": 65
+        },
+        {
+          "id": 14,
+          "request": "Find the recent report history before reading any troubleshooting instructions.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.147679802035286,
+            0.2841449368647858,
+            0.5681752610999282
+          ],
+          "latency_ms": 569.0944,
+          "process_wall_ms": 587.9711000015959,
+          "prefix_steps": 30,
+          "question_tokens": 65
+        },
+        {
+          "id": 15,
+          "request": "Find the operational guide describing retry and backoff. The latest diagnostic is already open.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.1509026314864342,
+            0.2940060333868578,
+            0.555091335126708
+          ],
+          "latency_ms": 657.8616,
+          "process_wall_ms": 675.3104999988864,
+          "prefix_steps": 36,
+          "question_tokens": 65
+        },
+        {
+          "id": 16,
+          "request": "I want a snapshot of how busy the running service is. The archived report is stale.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1492665605400602,
+            0.3129998412625067,
+            0.5377335981974332
+          ],
+          "latency_ms": 658.3741,
+          "process_wall_ms": 675.7852999999159,
+          "prefix_steps": 38,
+          "question_tokens": 65
+        },
+        {
+          "id": 17,
+          "request": "Please enumerate the latest diagnosis records rather than collect live counters.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1752131082708312,
+            0.2777091335228813,
+            0.5470777582062876
+          ],
+          "latency_ms": 590.9051,
+          "process_wall_ms": 610.0203999994847,
+          "prefix_steps": 31,
+          "question_tokens": 65
+        },
+        {
+          "id": 18,
+          "request": "Use the manual to identify recommended checks for an unhealthy gateway.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.1562507521195212,
+            0.2864964704548944,
+            0.5572527774255844
+          ],
+          "latency_ms": 574.5034,
+          "process_wall_ms": 591.6111000005913,
+          "prefix_steps": 31,
+          "question_tokens": 65
+        },
+        {
+          "id": 19,
+          "request": "Please choose the tool for present runtime counters, even if a manual says where they are.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.187450972840967,
+            0.3040384546959505,
+            0.5085105724630826
+          ],
+          "latency_ms": 606.1722,
+          "process_wall_ms": 624.1707999997743,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 20,
+          "request": "We suspect an old issue returned. Start by listing previous diagnostic outcomes.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.2003098295689111,
+            0.345916259549102,
+            0.4537739108819868
+          ],
+          "latency_ms": 604.6123,
+          "process_wall_ms": 621.6270000004442,
+          "prefix_steps": 33,
+          "question_tokens": 65
+        },
+        {
+          "id": 21,
+          "request": "I need instructions for reading keepalive settings. A note gives old queue metrics as context.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.199429407563689,
+            0.2649352666023712,
+            0.5356353258339397
+          ],
+          "latency_ms": 643.4162,
+          "process_wall_ms": 659.8457999989478,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 22,
+          "request": "Our support note mentions history. I need the service's current resource readings.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1601963070462999,
+            0.2671080716277526,
+            0.5726956213259474
+          ],
+          "latency_ms": 583.4698,
+          "process_wall_ms": 601.6108999992866,
+          "prefix_steps": 34,
+          "question_tokens": 65
+        },
+        {
+          "id": 23,
+          "request": "Read back which diagnostic runs were stored recently. A runbook link is just background.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1612456105229787,
+            0.3222958318362998,
+            0.5164585576407216
+          ],
+          "latency_ms": 601.5199,
+          "process_wall_ms": 617.8340000005846,
+          "prefix_steps": 36,
+          "question_tokens": 65
+        },
+        {
+          "id": 24,
+          "request": "Find a documented explanation of what to check after repeated timeouts.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.1510081416515809,
+            0.301238036208439,
+            0.5477538221399803
+          ],
+          "latency_ms": 577.2996,
+          "process_wall_ms": 595.4280000005383,
+          "prefix_steps": 32,
+          "question_tokens": 65
+        },
+        {
+          "id": 25,
+          "request": "Select the tool that can read in-memory runtime state right now. No need to look up past events.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1981410226394477,
+            0.2951870298503749,
+            0.5066719475101774
+          ],
+          "latency_ms": 645.0929,
+          "process_wall_ms": 661.8593000002875,
+          "prefix_steps": 41,
+          "question_tokens": 65
+        },
+        {
+          "id": 26,
+          "request": "Get the chronological list of past investigations. I will read operating guidance later.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1864273363934649,
+            0.3062361536947626,
+            0.5073365099117725
+          ],
+          "latency_ms": 595.7101,
+          "process_wall_ms": 613.5100000010425,
+          "prefix_steps": 34,
+          "question_tokens": 65
+        },
+        {
+          "id": 27,
+          "request": "Select a tool to retrieve the policy document on network instability, rather than an incident list.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.2153983438494845,
+            0.2569836038445622,
+            0.5276180523059533
+          ],
+          "latency_ms": 662.9243,
+          "process_wall_ms": 679.6274000007543,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 28,
+          "request": "Before comparing diagnostics, get the currently reported runtime metrics.",
+          "expected": "get_runtime_metrics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1857840970250825,
+            0.3354965042953205,
+            0.4787193986795972
+          ],
+          "latency_ms": 549.109,
+          "process_wall_ms": 566.4782999992894,
+          "prefix_steps": 30,
+          "question_tokens": 65
+        },
+        {
+          "id": 29,
+          "request": "I don't know the run identifiers yet. Choose the tool that returns recent diagnostic entries.",
+          "expected": "list_recent_diagnostics",
+          "prediction": "search_runbook",
+          "correct": false,
+          "probabilities": [
+            0.1491477267805705,
+            0.300118381108844,
+            0.5507338921105854
+          ],
+          "latency_ms": 634.5411,
+          "process_wall_ms": 652.0311000003858,
+          "prefix_steps": 37,
+          "question_tokens": 65
+        },
+        {
+          "id": 30,
+          "request": "Search for troubleshooting guidance on connection flaps. No diagnostic needs to be run now.",
+          "expected": "search_runbook",
+          "prediction": "search_runbook",
+          "correct": true,
+          "probabilities": [
+            0.1466588331886096,
+            0.2597754764799173,
+            0.593565690331473
+          ],
+          "latency_ms": 605.428,
+          "process_wall_ms": 624.6497000011004,
+          "prefix_steps": 35,
+          "question_tokens": 65
+        }
+      ]
+    }
+  },
+  "prefix_reuse": {
+    "weights": "q4",
+    "state": "Relay R7 reading 0: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 1: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 2: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 3: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 4: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 5: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 6: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 7: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 8: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 9: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 10: queue depth 3, task state active, temperature 48 C.\nRelay R7 reading 11: queue depth 3, task state active, temperature 48 C.",
+    "questions": {
+      "route": {
+        "type": "choice",
+        "instructions": "Which tool best addresses the operator request?",
+        "criteria": {
+          "get_runtime_metrics": "Read live CPU, queue, and worker counters",
+          "list_recent_diagnostics": "List saved diagnostic runs and historical records",
+          "search_runbook": "Look up written maintenance procedures and troubleshooting guides"
+        }
+      },
+      "severity": {
+        "type": "score",
+        "instructions": "Rate the incident severity.",
+        "criteria": [
+          "Normal",
+          "Needs scheduled checks",
+          "Urgent inspection"
+        ]
+      },
+      "alarm": {
+        "type": "noul",
+        "instructions": "Is an immediate outage reported?"
+      }
+    },
+    "trials": [
+      {
+        "no_reuse": {
+          "git_commit": "c3eff3e3cc4bef20f2389539b700b45936a2206e",
+          "latency_ms": 16719.5393,
+          "prefix_steps": 924,
+          "question_tokens": 113,
+          "answers": [
+            {
+              "probabilities": [
+                0.1922482716835701,
+                0.3524177032019004,
+                0.4553340251145296
+              ],
+              "winner": 2,
+              "expected_score": 1.26308575343096,
+              "latency_ms": 5794.3606
+            },
+            {
+              "probabilities": [
+                0.5901977793984713,
+                0.2442305119571253,
+                0.1655717086444033
+              ],
+              "winner": 0,
+              "expected_score": 0.5753739292459319,
+              "latency_ms": 5579.0977
+            },
+            {
+              "probabilities": [
+                0.7501411507436618,
+                0.2498588492563382
+              ],
+              "winner": 0,
+              "expected_score": 0.2498588492563382,
+              "latency_ms": 5346.0735
+            }
+          ],
+          "process_wall_ms": 16740.66110000058,
+          "shared_prefix_tokens": 308
+        },
+        "reuse": {
+          "git_commit": "c3eff3e3cc4bef20f2389539b700b45936a2206e",
+          "latency_ms": 7067.3635,
+          "prefix_steps": 308,
+          "question_tokens": 113,
+          "answers": [
+            {
+              "probabilities": [
+                0.1922482716835701,
+                0.3524177032019004,
+                0.4553340251145296
+              ],
+              "winner": 2,
+              "expected_score": 1.26308575343096,
+              "latency_ms": 1920.9326
+            },
+            {
+              "probabilities": [
+                0.5901977793984713,
+                0.2442305119571253,
+                0.1655717086444033
+              ],
+              "winner": 0,
+              "expected_score": 0.5753739292459319,
+              "latency_ms": 791.4117
+            },
+            {
+              "probabilities": [
+                0.7501411507436618,
+                0.2498588492563382
+              ],
+              "winner": 0,
+              "expected_score": 0.2498588492563382,
+              "latency_ms": 556.3488
+            }
+          ],
+          "process_wall_ms": 7087.657099998978,
+          "shared_prefix_tokens": 308
+        },
+        "max_probability_delta": 0.0
+      },
+      {
+        "reuse": {
+          "git_commit": "c3eff3e3cc4bef20f2389539b700b45936a2206e",
+          "latency_ms": 7053.6322,
+          "prefix_steps": 308,
+          "question_tokens": 113,
+          "answers": [
+            {
+              "probabilities": [
+                0.1922482716835701,
+                0.3524177032019004,
+                0.4553340251145296
+              ],
+              "winner": 2,
+              "expected_score": 1.26308575343096,
+              "latency_ms": 1914.8639
+            },
+            {
+              "probabilities": [
+                0.5901977793984713,
+                0.2442305119571253,
+                0.1655717086444033
+              ],
+              "winner": 0,
+              "expected_score": 0.5753739292459319,
+              "latency_ms": 785.9445
+            },
+            {
+              "probabilities": [
+                0.7501411507436618,
+                0.2498588492563382
+              ],
+              "winner": 0,
+              "expected_score": 0.2498588492563382,
+              "latency_ms": 541.3619
+            }
+          ],
+          "process_wall_ms": 7074.695799999972,
+          "shared_prefix_tokens": 308
+        },
+        "no_reuse": {
+          "git_commit": "c3eff3e3cc4bef20f2389539b700b45936a2206e",
+          "latency_ms": 15952.6313,
+          "prefix_steps": 924,
+          "question_tokens": 113,
+          "answers": [
+            {
+              "probabilities": [
+                0.1922482716835701,
+                0.3524177032019004,
+                0.4553340251145296
+              ],
+              "winner": 2,
+              "expected_score": 1.26308575343096,
+              "latency_ms": 5682.6729
+            },
+            {
+              "probabilities": [
+                0.5901977793984713,
+                0.2442305119571253,
+                0.1655717086444033
+              ],
+              "winner": 0,
+              "expected_score": 0.5753739292459319,
+              "latency_ms": 5632.8002
+            },
+            {
+              "probabilities": [
+                0.7501411507436618,
+                0.2498588492563382
+              ],
+              "winner": 0,
+              "expected_score": 0.2498588492563382,
+              "latency_ms": 4637.1496
+            }
+          ],
+          "process_wall_ms": 15972.242800000458,
+          "shared_prefix_tokens": 308
+        },
+        "max_probability_delta": 0.0
+      },
+      {
+        "no_reuse": {
+          "git_commit": "c3eff3e3cc4bef20f2389539b700b45936a2206e",
+          "latency_ms": 17985.4772,
+          "prefix_steps": 924,
+          "question_tokens": 113,
+          "answers": [
+            {
+              "probabilities": [
+                0.1922482716835701,
+                0.3524177032019004,
+                0.4553340251145296
+              ],
+              "winner": 2,
+              "expected_score": 1.26308575343096,
+              "latency_ms": 6853.1864
+            },
+            {
+              "probabilities": [
+                0.5901977793984713,
+                0.2442305119571253,
+                0.1655717086444033
+              ],
+              "winner": 0,
+              "expected_score": 0.5753739292459319,
+              "latency_ms": 5878.8971
+            },
+            {
+              "probabilities": [
+                0.7501411507436618,
+                0.2498588492563382
+              ],
+              "winner": 0,
+              "expected_score": 0.2498588492563382,
+              "latency_ms": 5253.3784
+            }
+          ],
+          "process_wall_ms": 18007.847900000343,
+          "shared_prefix_tokens": 308
+        },
+        "reuse": {
+          "git_commit": "c3eff3e3cc4bef20f2389539b700b45936a2206e",
+          "latency_ms": 7335.3512,
+          "prefix_steps": 308,
+          "question_tokens": 113,
+          "answers": [
+            {
+              "probabilities": [
+                0.1922482716835701,
+                0.3524177032019004,
+                0.4553340251145296
+              ],
+              "winner": 2,
+              "expected_score": 1.26308575343096,
+              "latency_ms": 1880.8966
+            },
+            {
+              "probabilities": [
+                0.5901977793984713,
+                0.2442305119571253,
+                0.1655717086444033
+              ],
+              "winner": 0,
+              "expected_score": 0.5753739292459319,
+              "latency_ms": 758.1387
+            },
+            {
+              "probabilities": [
+                0.7501411507436618,
+                0.2498588492563382
+              ],
+              "winner": 0,
+              "expected_score": 0.2498588492563382,
+              "latency_ms": 545.6786
+            }
+          ],
+          "process_wall_ms": 7356.240700000853,
+          "shared_prefix_tokens": 308
+        },
+        "max_probability_delta": 0.0
+      }
+    ],
+    "median_no_reuse_ms": 16719.5393,
+    "median_reuse_ms": 7067.3635,
+    "speedup": 2.365739260475282,
+    "median_process_wall_ms": {
+      "no_reuse": 16740.66110000058,
+      "reuse": 7087.657099998978
+    },
+    "process_wall_speedup": 2.361945684421301
+  },
+  "cyclic_selective_accuracy": [
+    {
+      "accept_if_max_probability_at_least": 0.34,
+      "escalated": 18,
+      "escalated_fraction": 0.6,
+      "accepted": 12,
+      "accepted_correct": 2,
+      "retained_accuracy": 0.16666666666666666
+    },
+    {
+      "accept_if_max_probability_at_least": 0.35,
+      "escalated": 30,
+      "escalated_fraction": 1.0,
+      "accepted": 0,
+      "accepted_correct": 0,
+      "retained_accuracy": null
+    },
+    {
+      "accept_if_max_probability_at_least": 0.4,
+      "escalated": 30,
+      "escalated_fraction": 1.0,
+      "accepted": 0,
+      "accepted_correct": 0,
+      "retained_accuracy": null
+    },
+    {
+      "accept_if_max_probability_at_least": 0.65,
+      "escalated": 30,
+      "escalated_fraction": 1.0,
+      "accepted": 0,
+      "accepted_correct": 0,
+      "retained_accuracy": null
+    },
+    {
+      "accept_if_max_probability_at_least": 0.8,
+      "escalated": 30,
+      "escalated_fraction": 1.0,
+      "accepted": 0,
+      "accepted_correct": 0,
+      "retained_accuracy": null
+    },
+    {
+      "accept_if_max_probability_at_least": 0.9,
+      "escalated": 30,
+      "escalated_fraction": 1.0,
+      "accepted": 0,
+      "accepted_correct": 0,
+      "retained_accuracy": null
+    }
+  ]
+}
