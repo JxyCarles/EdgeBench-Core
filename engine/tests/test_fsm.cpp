@@ -26,5 +26,23 @@ int main() try {
        !std::isinf(result[2]) || result[2]>=0) throw std::runtime_error("Mask mismatch");
     if(mask.advance(mask.advance(grammar.start,1),3)!=grammar.advance(grammar.start,"{\"tool\":\"search_runbook\""))
         throw std::runtime_error("Multi-byte transition mismatch");
+    const eb::ToolGrammar reverse(eb::SchemaOrder::reason_first);
+    const std::string prefix=R"({"reason":"inspect the guide", "tool":)";
+    const std::string suffix=R"("search_runbook","confidence":1})";
+    if (!reverse.complete(reverse.advance(reverse.start,prefix+suffix)) || is_valid(prefix+suffix))
+        throw std::runtime_error("Reason-first order mismatch");
+    for (const auto& text : {prefix, prefix+R"("unknown","confidence":1})",
+                             std::string(R"({"reason":"","tool":"search_runbook","confidence":1})"),
+                             head+"valid"+tail+"0}", prefix+suffix+"extra"})
+        if (reverse.complete(reverse.advance(reverse.start,text)))
+            throw std::runtime_error("Invalid reason-first object accepted");
+    pieces.push_back(prefix);
+    pieces.push_back(suffix);
+    const eb::TokenMask reverse_mask(reverse,pieces);
+    const auto middle=reverse_mask.advance(reverse.start,pieces.size()-2);
+    if (middle!=reverse.advance(reverse.start,prefix) ||
+        !reverse.complete(reverse_mask.advance(middle,pieces.size()-1)) ||
+        reverse_mask.advance(reverse.start,1)!=reverse.rejected)
+        throw std::runtime_error("Reason-first multi-character token mismatch");
     std::cout<<"FSM valid/invalid branches and multi-character token masks passed\n";
 } catch(const std::exception& e) { std::cerr<<e.what()<<'\n';return 1; }

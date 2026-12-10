@@ -14,12 +14,14 @@ inline constexpr unsigned max_json_tokens=256;
 
 std::vector<std::string> read_vocabulary(const std::filesystem::path& path);
 
+enum class SchemaOrder { tool_first, reason_first };
+
 class ToolGrammar {
 public:
     using State=std::uint16_t;
     static constexpr State rejected=UINT16_MAX;
     static constexpr State start=0;
-    ToolGrammar();
+    explicit ToolGrammar(SchemaOrder order=SchemaOrder::tool_first);
     [[nodiscard]] State advance(State state,std::string_view bytes) const noexcept;
     [[nodiscard]] bool complete(State state) const noexcept { return state==end_; }
     [[nodiscard]] std::size_t state_count() const noexcept { return table_.size(); }

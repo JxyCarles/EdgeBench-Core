@@ -71,7 +71,7 @@ void generate(eb::Model& model,std::span<const unsigned> prompt,unsigned limit,u
     array(std::span<const std::size_t>(ids));
     std::cout<<",\"mask_us\":";array(std::span<const double>(mask_us));std::cout<<"}\n";
 }
-void batch(const char* weight,const char* vocab_file,const char* prompts_file,unsigned eos) {
+void batch(const char* weight,const char* vocab_file,const char* prompts_file,unsigned eos, eb::SchemaOrder order, bool paired) {
     const eb::ModelFile file(weight);
     const auto config=eb::ModelConfig::from_file(file);
     const auto vocab=eb::read_vocabulary(vocab_file);
@@ -91,7 +91,7 @@ void batch(const char* weight,const char* vocab_file,const char* prompts_file,un
         prompts.push_back(std::move(prompt));
     }
     if(prompts.empty()) throw std::invalid_argument("No prompts");
-    const eb::ToolGrammar grammar;
+    const eb::ToolGrammar grammar(order);
     const auto start=Clock::now();
     const eb::TokenMask mask(grammar,vocab);
     std::cout<<"{\"index_ms\":"<<millis(Clock::now()-start)<<",\"dfa_states\":"<<grammar.state_count()
@@ -99,6 +99,10 @@ void batch(const char* weight,const char* vocab_file,const char* prompts_file,un
     eb::Model model(file,longest+eb::max_json_tokens,eb::KvMode::fp32);
     for(std::size_t i=0;i<prompts.size();++i) {
         // Alternate execution order so the FSM path does not always see warmed model pages.
+        if (!paired) {
+            generate(model,prompts[i],eb::max_json_tokens,eos,grammar,&mask);
+            continue;
+        }
         const bool constrained_first=(i%2)!=0;
         generate(model,prompts[i],eb::max_json_tokens,eos,grammar,constrained_first?&mask:nullptr);
         generate(model,prompts[i],eb::max_json_tokens,eos,grammar,constrained_first?nullptr:&mask);
@@ -157,7 +161,21 @@ int main(int argc,char** argv) try {
     std::cout<<std::setprecision(10);
     const std::string_view command=argc>1?argv[1]:"";
     if(command=="build-info" && argc==2) std::cout<<EB_COMMIT<<'\n'<<EB_COMPILER<<'\n'<<EB_FLAGS<<'\n';
-    else if(command=="batch" && argc==6) batch(argv[2],argv[3],argv[4],number(argv[5]));
+    else if(command=="batch" && argc>=6) {
+        auto order=eb::SchemaOrder::tool_first;
+        bool paired=true;
+        for (int i=6; i<argc; ++i) {
+            const std::string_view flag=argv[i];
+            if (flag=="--fsm-only") paired=false;
+            else if (flag=="--schema-order" && i+1<argc) {
+                const std::string_view value=argv[++i];
+                if (value=="reason_first") order=eb::SchemaOrder::reason_first;
+                else if (value=="tool_first") order=eb::SchemaOrder::tool_first;
+                else throw std::invalid_argument("Unknown schema order");
+            } else throw std::invalid_argument("Invalid batch option");
+        }
+        batch(argv[2],argv[3],argv[4],number(argv[5]),order,paired);
+    }
     else if(command=="bench-generation" && argc>=7) generation_bench(argc,argv);
     else if(command=="bench-decode" && (argc==5 || argc==6)) {
         if (argc==6) {
@@ -168,6 +186,6 @@ int main(int argc,char** argv) try {
         }
         decode_bench(argv[2],number(argv[3]),number(argv[4]));
     }
-    else throw std::invalid_argument("Usage: eb-fsm batch WEIGHTS VOCAB PROMPTS EOS | bench-decode WEIGHTS TOKENS REPEATS [THREADS] | bench-generation WEIGHTS GENERATED REPEATS THREADS PROMPT_TOKEN...");
+    else throw std::invalid_argument("Usage: eb-fsm batch WEIGHTS VOCAB PROMPTS EOS [--schema-order tool_first|reason_first] [--fsm-only] | bench-decode WEIGHTS TOKENS REPEATS [THREADS] | bench-generation WEIGHTS GENERATED REPEATS THREADS PROMPT_TOKEN...");
     return 0;
 } catch(const std::exception& e) { std::cerr<<e.what()<<'\n';return 1; }

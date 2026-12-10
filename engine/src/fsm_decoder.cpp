@@ -54,31 +54,40 @@ void ToolGrammar::optional_space(State state) {
     table_[next]=table_[state];
     table_[state][' ']=next;
 }
-ToolGrammar::ToolGrammar() {
+ToolGrammar::ToolGrammar(SchemaOrder order) {
     add_state();
-    const auto tool=literal(start,"{\"tool\":");
-    const auto tool_text=link(tool,'"');
-    const auto tool_end=add_state();
-    for(auto name:tool_names) table_[literal(tool_text,name)]['"']=tool_end;
-    optional_space(tool);
-    const auto comma=link(tool_end,',');
-    const auto reason=literal(comma,"\"reason\":");
+    const auto tool_field=[&](State key) {
+        const auto tool=literal(key,"\"tool\":");
+        const auto text=link(tool,'"');
+        const auto end=add_state();
+        for(auto name:tool_names) table_[literal(text,name)]['"']=end;
+        optional_space(tool);
+        return end;
+    };
+    const auto reason_field=[&](State key) {
+        const auto reason=literal(key,"\"reason\":");
+        const auto reason_open=link(reason,'"');
+        optional_space(reason);
+        const auto reason_end=add_state();
+        auto body=reason_open;
+        for(unsigned length=0;length<reason_limit;++length) {
+            const auto next=add_state(), escape=add_state();
+            if(length!=0) table_[body]['"']=reason_end;
+            table_[body]['\\']=escape;
+            for(unsigned c=32;c<127;++c)
+                if(c!='"' && c!='\\') table_[body][c]=next;
+            for(unsigned char c:std::string_view("\"\\/bfnrt")) table_[escape][c]=next;
+            body=next;
+        }
+        table_[body]['"']=reason_end;
+        return reason_end;
+    };
+    const auto first=link(start,'{');
+    const bool tool_first=order==SchemaOrder::tool_first;
+    const auto comma=link(tool_first?tool_field(first):reason_field(first),',');
+    const auto second_end=tool_first?reason_field(comma):tool_field(comma);
     optional_space(comma);
-    const auto reason_open=link(reason,'"');
-    optional_space(reason);
-    const auto reason_end=add_state();
-    auto body=reason_open;
-    for(unsigned length=0;length<reason_limit;++length) {
-        const auto next=add_state(), escape=add_state();
-        if(length!=0) table_[body]['"']=reason_end;
-        table_[body]['\\']=escape;
-        for(unsigned c=32;c<127;++c)
-            if(c!='"' && c!='\\') table_[body][c]=next;
-        for(unsigned char c:std::string_view("\"\\/bfnrt")) table_[escape][c]=next;
-        body=next;
-    }
-    table_[body]['"']=reason_end;
-    const auto confidence_key=link(reason_end,',');
+    const auto confidence_key=link(second_end,',');
     const auto confidence=literal(confidence_key,"\"confidence\":");
     optional_space(confidence_key);
     end_=add_state();
