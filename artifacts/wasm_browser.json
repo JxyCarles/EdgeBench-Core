@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-12-10T07:53:28.124Z",
-  "git_commit": "78904206ddd6295ce1c6d0899fb51de7b1c56aff",
+  "timestamp_utc": "2026-12-10T10:34:08.736Z",
+  "git_commit": "90f2e84789aeac7699aa6fdc8669cabf39e71fbe",
   "host_cpu_model": "AMD Ryzen 7 9800X3D 8-Core Processor",
   "compiler_or_runtime_version": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
   "build_flags": "C++20 -O3 -msimd128 -pthread pool=4",
@@ -14,8 +14,8 @@
     "cross-origin-embedder-policy": "require-corp",
     "cross-origin-opener-policy": "same-origin",
     "cross-origin-resource-policy": "same-origin",
-    "date": "Thu, 10 Dec 2026 07:53:27 GMT",
-    "etag": "\"8zeoybiw304wg\"",
+    "date": "Thu, 10 Dec 2026 10:34:07 GMT",
+    "etag": "\"4cm6phwv3v4z9\"",
     "keep-alive": "timeout=5",
     "transfer-encoding": "chunked",
     "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
@@ -28,11 +28,14 @@
   "cross_origin_isolated": true,
   "sqlite_journal_mode": "wal",
   "api_artifacts": [
+    "e2e_quant_bench",
     "fsm",
+    "fsm_ablation",
     "kernels",
     "kv",
     "llama",
-    "roofline"
+    "roofline",
+    "system_one_eval"
   ],
   "advisor_cache_hit": true,
   "tested_widths": [
@@ -40,46 +43,52 @@
     390,
     320
   ],
+  "experiment_sha256": {
+    "e2e_quant_bench": "804f046603b5818cc6371d6c60d508cd552151c477b5be4071afc398c34b8829",
+    "fsm_ablation": "6a8bb8337cb20f5ea188fe994be1ad6410419fb1520c6b6d30ce21a0e7aae1c0",
+    "system_one_eval": "09412ea327a069f81b40998cd94a58beb912b41e92d561762c05a15b2dbd333e"
+  },
+  "screenshot_sha256": "52d2ea338a893d7dd274f8fced0d7a85d397c00070651832553a5b4dda6fda9a",
   "runs": [
     {
       "rows": 1536,
       "cols": 576,
       "threads": 1,
       "baselineMs": 0.8490000002086162,
-      "q8Ms": 0.0869999997317791,
+      "q8Ms": 0.08500000014901161,
       "baselineSamples": [
-        0.8620000001043081,
-        0.8900000002235174,
-        0.8719999998807907,
-        0.8519999999552965,
-        0.857999999821186,
-        0.828999999910593,
-        0.813000000268221,
-        0.8459999997168779,
+        0.8450000002980232,
+        0.8550000004470348,
+        0.8459999993443489,
+        0.85,
         0.8490000002086162,
-        0.825,
-        0.828999999910593
+        0.8519999995827675,
+        0.8469999998807907,
+        0.867000000178814,
+        0.8550000004470348,
+        0.8479999996721744,
+        0.8469999998807907
       ],
       "quantSamples": [
-        0.11999999992549419,
-        0.12899999991059302,
-        0.10300000011920929,
-        0.08399999998509884,
-        0.08399999998509884,
-        0.08900000005960465,
-        0.0869999997317791,
-        0.08399999998509884,
-        0.09100000001490116,
-        0.08599999994039535,
-        0.08500000014901161
+        0.12100000008940696,
+        0.12300000041723251,
+        0.09399999976158142,
+        0.0839999996125698,
+        0.08500000014901161,
+        0.08500000014901161,
+        0.08299999982118607,
+        0.08500000014901161,
+        0.08500000014901161,
+        0.0839999996125698,
+        0.08400000035762786
       ],
       "cosine": 0.9999844414826157,
       "maxAbs": 0.04668140411376953,
       "isolated": true,
       "shared": true,
       "manifest": {
-        "timestamp_utc": "2026-12-10T07:53:23.281740+00:00",
-        "git_commit": "78904206ddd6295ce1c6d0899fb51de7b1c56aff",
+        "timestamp_utc": "2026-12-10T10:34:03.876879+00:00",
+        "git_commit": "90f2e84789aeac7699aa6fdc8669cabf39e71fbe",
         "host_cpu_model": "AMD Ryzen 7 9800X3D 8-Core Processor",
         "compiler_or_runtime_version": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
         "build_flags": "C++20 -O3 -msimd128 -pthread pool=4",
@@ -109,38 +118,38 @@
           }
         }
       },
-      "timestampUtc": "2026-12-10T07:53:27.497Z"
+      "timestampUtc": "2026-12-10T10:34:07.891Z"
     },
     {
       "rows": 1536,
       "cols": 576,
       "threads": 4,
-      "baselineMs": 0.8309999998658896,
-      "q8Ms": 0.048000000044703485,
+      "baselineMs": 0.8490000002086162,
+      "q8Ms": 0.04500000029802322,
       "baselineSamples": [
-        0.8740000002086162,
-        0.8380000002682209,
-        0.8279999997466803,
-        0.8650000002235174,
-        0.8369999997317791,
-        0.8149999998509884,
-        0.8260000001639127,
-        0.8309999998658896,
-        0.8089999999850989,
-        0.8199999999254942,
-        0.8519999999552965
+        0.9659999996423722,
+        0.8490000002086162,
+        0.8420000001788139,
+        0.8570000000298024,
+        0.8449999995529651,
+        0.85,
+        0.8530000001192093,
+        0.8570000000298024,
+        0.846000000089407,
+        0.8429999999701977,
+        0.8470000006258488
       ],
       "quantSamples": [
-        0.15,
-        0.06800000034272671,
-        0.048000000044703485,
-        0.06000000014901161,
-        0.04599999971687794,
-        0.05600000023841858,
+        0.10999999940395355,
+        0.07000000029802322,
+        0.04600000008940697,
+        0.04500000029802322,
         0.042999999970197676,
-        0.0419999998062849,
-        0.04100000001490116,
-        0.05899999998509884,
+        0.044999999552965166,
+        0.04399999976158142,
+        0.041000000387430194,
+        0.04399999976158142,
+        0.04699999988079071,
         0.04600000008940697
       ],
       "cosine": 0.9999844414826157,
@@ -148,8 +157,8 @@
       "isolated": true,
       "shared": true,
       "manifest": {
-        "timestamp_utc": "2026-12-10T07:53:23.281740+00:00",
-        "git_commit": "78904206ddd6295ce1c6d0899fb51de7b1c56aff",
+        "timestamp_utc": "2026-12-10T10:34:03.876879+00:00",
+        "git_commit": "90f2e84789aeac7699aa6fdc8669cabf39e71fbe",
         "host_cpu_model": "AMD Ryzen 7 9800X3D 8-Core Processor",
         "compiler_or_runtime_version": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
         "build_flags": "C++20 -O3 -msimd128 -pthread pool=4",
@@ -179,7 +188,7 @@
           }
         }
       },
-      "timestampUtc": "2026-12-10T07:53:27.793Z"
+      "timestampUtc": "2026-12-10T10:34:08.192Z"
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-12-10T10:33:51.2462218+00:00",
+  "git_commit": "90f2e84789aeac7699aa6fdc8669cabf39e71fbe",
+  "host_cpu_model": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "docker_server": "29.2.1",
+  "image": "sha256:430d8acfae851e2da8bea05989fb24f2d8c95ecef197e89b3716a8df45265d44",
+  "user": "10001:10001",
+  "read_only": true,
+  "cap_drop": [
+    "ALL"
+  ],
+  "memory_limit_bytes": 268435456,
+  "memory_samples": [
+    "38.23MiB / 256MiB",
+    "38.06MiB / 256MiB",
+    "38.05MiB / 256MiB"
+  ],
+  "health": {
+    "ok": true,
+    "artifacts": [
+      "e2e_quant_bench",
+      "fsm",
+      "fsm_ablation",
+      "kernels",
+      "kv",
+      "llama",
+      "roofline",
+      "system_one_eval"
+    ],
+    "journal_mode": "wal"
+  }
+}

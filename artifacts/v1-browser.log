@@ -1,0 +1,5 @@
+[{"threads":1,"fp32_ms":0.8490000002086162,"q8_ms":0.08500000014901161,"cosine":0.9999844414826157},{"threads":4,"fp32_ms":0.8490000002086162,"q8_ms":0.04500000029802322,"cosine":0.9999844414826157}]
+Phase 1: checked 3 hashed model exports, 3 PyTorch references, 72 kernel rows and 72 Roofline points.
+Phase 2: 96/96 FP32 token ids, no KV hot-path C++ allocations, and both INT8 memory gates.
+Phase 3: 30/30 structured objects, verified report and measured mask latency.
+Phase 4: fixed WASM asset hashes, actual Chrome SIMD at 1 and 4 threads, and API cache.

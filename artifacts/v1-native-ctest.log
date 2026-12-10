@@ -1,0 +1,17 @@
+Test project E:/Storage/CodeStorage/IUU26/EdgeBench-Core/build
+    Start 1: kernel-correctness
+1/6 Test #1: kernel-correctness ...............   Passed    0.50 sec
+    Start 2: kv-cache
+2/6 Test #2: kv-cache .........................   Passed    0.02 sec
+    Start 3: model-state
+3/6 Test #3: model-state ......................   Passed    5.74 sec
+    Start 4: fp32-greedy-reference
+4/6 Test #4: fp32-greedy-reference ............   Passed    3.19 sec
+    Start 5: tool-grammar
+5/6 Test #5: tool-grammar .....................   Passed    0.14 sec
+    Start 6: system-one
+6/6 Test #6: system-one .......................   Passed    1.31 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =  11.14 sec

@@ -1,0 +1,170 @@
+{
+  "timestamp_utc": "2026-12-10T10:34:39.577925+00:00",
+  "request": {
+    "model": "smollm2-135m-q4",
+    "state": "A technician asks for the written fan-filter replacement procedure. No active alarm.",
+    "questions": {
+      "manual": {
+        "type": "choice",
+        "instructions": "Which source should the technician consult?",
+        "criteria": {
+          "live": "current counters",
+          "guide": "written maintenance instructions"
+        }
+      },
+      "severity": {
+        "type": "score",
+        "instructions": "Rate urgency.",
+        "criteria": [
+          "routine",
+          "inspect soon",
+          "urgent"
+        ]
+      },
+      "review": {
+        "type": "noul",
+        "instructions": "Does the technician ask for written instructions?"
+      }
+    }
+  },
+  "batches": {
+    "raw": {
+      "http_ms": 838.1034000012733,
+      "response": {
+        "model": "smollm2-135m-q4",
+        "answers": {
+          "manual": {
+            "type": "choice",
+            "choice": "live",
+            "probabilities": {
+              "live": 0.6364846327313998,
+              "guide": 0.3635153672686003
+            },
+            "confidence": 0.6364846327313998
+          },
+          "severity": {
+            "type": "score",
+            "legend": {
+              "0": "routine",
+              "1": "inspect soon",
+              "2": "urgent"
+            },
+            "score": 0.4965733906307592,
+            "probabilities": {
+              "0": 0.6276082864218043,
+              "1": 0.2482100365256322,
+              "2": 0.1241816770525635
+            },
+            "confidence": 0.6276082864218043
+          },
+          "review": {
+            "type": "noul",
+            "noul": 0.5079277070028242
+          }
+        },
+        "usage": {
+          "shared_prefix_tokens": 35,
+          "prefix_steps": 35,
+          "question_tokens": 73,
+          "latency_ms": 657.9437,
+          "kv_reuse": true,
+          "calibration": "raw"
+        }
+      }
+    },
+    "null_cal": {
+      "http_ms": 1180.0927000003867,
+      "response": {
+        "model": "smollm2-135m-q4",
+        "answers": {
+          "manual": {
+            "type": "choice",
+            "choice": "live",
+            "probabilities": {
+              "live": 0.531900882933067,
+              "guide": 0.468099117066933
+            },
+            "confidence": 0.531900882933067
+          },
+          "severity": {
+            "type": "score",
+            "legend": {
+              "0": "routine",
+              "1": "inspect soon",
+              "2": "urgent"
+            },
+            "score": 0.894358808707887,
+            "probabilities": {
+              "0": 0.4190289594192889,
+              "1": 0.2675832724535354,
+              "2": 0.3133877681271758
+            },
+            "confidence": 0.4190289594192889
+          },
+          "review": {
+            "type": "noul",
+            "noul": 0.6053726272418091
+          }
+        },
+        "usage": {
+          "shared_prefix_tokens": 35,
+          "prefix_steps": 59,
+          "question_tokens": 146,
+          "latency_ms": 1149.8101,
+          "kv_reuse": true,
+          "calibration": "null_cal"
+        }
+      }
+    },
+    "cyclic": {
+      "http_ms": 923.5456999995222,
+      "response": {
+        "model": "smollm2-135m-q4",
+        "answers": {
+          "manual": {
+            "type": "choice",
+            "choice": "guide",
+            "probabilities": {
+              "live": 0.3862700160859929,
+              "guide": 0.613729983914007
+            },
+            "confidence": 0.613729983914007
+          },
+          "severity": {
+            "type": "score",
+            "legend": {
+              "0": "routine",
+              "1": "inspect soon",
+              "2": "urgent"
+            },
+            "score": 0.4965733906307592,
+            "probabilities": {
+              "0": 0.6276082864218043,
+              "1": 0.2482100365256322,
+              "2": 0.1241816770525635
+            },
+            "confidence": 0.6276082864218043
+          },
+          "review": {
+            "type": "noul",
+            "noul": 0.5079277070028242
+          }
+        },
+        "usage": {
+          "shared_prefix_tokens": 35,
+          "prefix_steps": 35,
+          "question_tokens": 101,
+          "latency_ms": 895.1016,
+          "kv_reuse": true,
+          "calibration": "cyclic"
+        }
+      }
+    }
+  },
+  "invalid_http_status": {
+    "unknown_model": 422,
+    "empty_batch": 422,
+    "invalid_noul": 422,
+    "too_many_tokens": 422
+  }
+}
