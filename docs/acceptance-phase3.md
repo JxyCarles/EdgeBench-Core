@@ -19,8 +19,8 @@
 以下使用本轮已核验的临时依赖和固定快照，在仓库根目录执行。临时目录如果已清理，先重新准备同一发布版本的工具与模型文件。
 
 ```powershell
-$a = 'C:/Users/IUU/AppData/Local/Temp/edgebench-core-phase1-20261208'
-$b = 'C:/Users/IUU/AppData/Local/Temp/edgebench-core-phase3'
+$a = "$env:TEMP/edgebench-core-phase1"
+$b = "$env:TEMP/edgebench-core-phase3"
 $ckpt = "$a/hub/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/5a33ba103645800d7b3790c4448546c1b73efc71"
 ./Phase3-Local.ps1 -Tokenizer $ckpt -DependencyDirectory "$a/deps"
 python tools/compare_llamacpp.py --runner build/eb-fsm.exe --ebm weights/smollm2-fp32.ebm --llama-bench "$b/bin/llama-bench.exe" --gguf "$b/smollm2-fp32.gguf" --release "$b/release.json" --checkpoint $ckpt --output artifacts/llama_cpp_compare.json

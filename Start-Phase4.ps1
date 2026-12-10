@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][ValidateSet('api','web')][string]$Service,
-    [string]$Python='E:/Storage/CodeStorage/IUU26/qiuzhiPrj/EdgeBenchStudio/.venv/Scripts/python.exe',
+    [string]$Python='python',
     [int]$ApiPort=8877,
     [int]$WebPort=3777
 )

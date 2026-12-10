@@ -1,10 +1,35 @@
 # EdgeBench-Core
 
-C++20 CPU 推理内核实验。Phase 1 从固定提交的 SmolLM2-135M-Instruct 导出权重，对该模型的矩阵做数值比对、核性能对照和 Roofline 估算。
+从零实现的 **C++20 端侧 Transformer 推理引擎与性能评测实验室**（基于 `SmolLM2-135M-Instruct`），涵盖渐进式矩阵算子优化、块池化量化 KV Cache、FSM 受限 JSON 解码、Jev 范式 `System One` 快决策引擎以及 Emscripten WASM 浏览器多线程实跑看板。
 
-`tools/export_weights.py` 使用 PyTorch、Transformers 与 NumPy，运行在导出端。它写 FP32、Q8 与 Q4 文件，以及 3 个固定提示各 32 个 PyTorch 贪心 Token。C++ 内核独立于 Python。
+---
 
-在项目根目录运行以下命令。先准备导出环境，然后执行编译、测试、跑分和验收。
+## 核心特性
+
+- **5 阶段渐进 GEMM/GEMV 与 `EBM1` 量化内核**：实现 `v0`（朴素）→ `v1`（循环重排+OpenMP）→ `v2`（分块向量化）→ `v3`（AVX2+FMA 微内核，含 CPUID 运行时回退）→ `v4`（Q8_0 / Q4_0 融合反量化整行归约）；支持自定义 64 字节对齐 `EBM1` 二进制格式与内存映射加载。
+- **块池化量化 KV Cache**：支持 `FP32` / `FP16` / `INT8`（per-token per-head 对称量化），Decode 期零动态堆分配；支持 `KvCache::truncate()` 与 `Model::rewind()` 零拷贝前缀回滚。
+- **FSM 受限结构化解码**：预构建词表状态转移索引 `TokenMask`，在线微秒级屏蔽非法 Token 保障 100% Schema 合规，并内置 `tool_first` vs `reason_first` 字段顺序消融评测。
+- **Jev 范式 `System One` 快决策引擎（`POST /v1/systemone`）**：单次前向计算直接输出校准后的 `noul`（Yes/No）、`choice`（多选路由）与 `score`（分档评分），支持 `raw` / `null_cal` / `cyclic` 去偏校准与多问题 KV 前缀复用。
+- **Emscripten WASM + Next.js 控制台**：开启 COOP/COEP 响应头，在浏览器内直接调度 1/4 线程 WASM SIMD 算子与本地量化性能图表联动。
+
+---
+
+## 实测验证概览
+
+| 模块 / 指标 | 实测结果 | 参考记录 |
+| :--- | :--- | :--- |
+| 原生与标量回退 CTest | Release（AVX2）**6/6** 通过；禁用 AVX2 标量回退 **6/6** 通过 | [V1.0 终局验收](docs/acceptance-v1-final.md) |
+| 30 层整模型端到端（4 线程） | FP32 `61.52 tok/s`、Q8 `122.56 tok/s`（固定输入 `209.72 tok/s`）、Q4 `121.66 tok/s` | [D1 性能复测](docs/acceptance-d1-perf.md) |
+| FSM 结构化解码 | JSON 合规率 **30/30**（裸生成 `0/30`）；掩码中位延迟 **4.60–4.90 µs** | [D2 消融验收](docs/acceptance-d2-fsm.md) · [Phase 3](docs/acceptance-phase3.md) |
+| System One KV 前缀复用 | 308-token 共享日志连续回答 3 题，C++ 推理 **2.37×**、端到端进程 **2.36×** 提速 | [S2 实测报告](docs/acceptance-s2-eval.md) |
+| 浏览器 WASM SIMD（Chrome） | 4 线程 Q8 相对单线程 v0 加速 **18.39×**（`0.0460 ms` vs `0.8460 ms`，余弦 `0.9999844`） | [Phase 4 验收](docs/acceptance-phase4.md) |
+| 容器运行态资源 | 非 root `10001:10001`、只读根文件系统、`cap_drop=ALL`，采样 **38.23 MiB / 256 MiB** | [V1.0 终局验收](docs/acceptance-v1-final.md) |
+
+---
+
+## 快速开始
+
+### 1. 导出权重与构建 C++ 引擎（Windows PowerShell）
 
 ```powershell
 $env:EB_CPU_MODEL = (Get-ItemPropertyValue 'HKLM:/HARDWARE/DESCRIPTION/System/CentralProcessor/0' -Name ProcessorNameString).Trim()
@@ -12,28 +37,28 @@ $env:EB_CPU_MODEL = (Get-ItemPropertyValue 'HKLM:/HARDWARE/DESCRIPTION/System/Ce
 ./Build-Local.ps1
 ```
 
-量化格式是项目自己的 EBM1。组长固定 32，用 FP32 scale。Q8 数据每组 36 字节，Q4 每组 20 字节。Q4 把组内前 16 个值放低四位，后 16 个放高四位，解码减去偏置 8。不可用 GGUF 加载器读取。所有多字节字段小端，数据起点按 64 字节对齐。文件头中的 SHA-256 覆盖从第 256 字节到文件结束，`verify.py` 会重新核验。
-
-构建脚本使用 MSVC、CMake 和 Ninja。只有 SIMD 翻译单元启用 AVX2，运行时由 CPUID 与 XGETBV 选择路径。单线程和 4 线程都测。Roofline 的算术强度以理论最少张量字节数估算。后续阶段再处理完整 C++ 前向、KV Cache、受限解码与浏览器集成。
-
-导出端本轮验证包版本为 Python 3.13.9、PyTorch 2.15.0+cpu 与 Transformers 4.57.6。可用 `python -m pip install --target .deps transformers==4.57.6` 创建独立的转换依赖，并通过 `Export-Local.ps1 -TorchSitePackages <site-packages>` 引用机器上已有的 CPU PyTorch。
-
-## Phase 2 本地运行
-
-在 PowerShell 运行 `./Phase2-Local.ps1`，会重新构建、运行 CTest 和产出 `artifacts/kv_bench.json`、`artifacts/forward_validation.json`。Phase 1 的基准工件保留。只复核现有工件时运行 `python verify.py --phase2`。
-
-C++ CLI 接受模型文件、KV 模式、输出长度和 prompt token ID。例如：
+### 2. 运行前向推理与验收检查
 
 ```powershell
-./build/eb-run.exe run weights/smollm2-fp32.ebm fp32 4 1 9690 198
+./build/eb-run.exe run weights/smollm2-fp32.ebm int8 4 1 9690 198
+python verify.py --phase4
 ```
 
-第三个参数可换 `fp16` 或 `int8`。这里的精度选项用于 KV。权重本身由选定的 EBM 文件决定。完整验收见 [Phase 2 验收](docs/acceptance-phase2.md)。
+### 3. 启动本地控制台与 API
 
-## Phase 3 结构化工具选择
+```powershell
+./Start-Phase4.ps1 -Service api
+./Start-Phase4.ps1 -Service web
+```
 
-在 PowerShell 运行 Phase3-Local.ps1，提供已下载的 SmolLM2 tokenizer 目录与可选的隔离 Python 依赖目录。评测需要 Transformers 和 jsonschema。入口源码和可复跑命令说明见 [Phase 3 验收](docs/acceptance-phase3.md)。两引擎对照脚本可通过 python tools/compare_llamacpp.py --help 查看参数。它使用已从同一模型快照转换出的 F32 GGUF。
+默认本地访问地址：前端控制台 `http://127.0.0.1:3777/`，指标与 `/v1/systemone` API `http://127.0.0.1:8877/healthz`。
 
-## Phase 4 本地控制台
+---
 
-浏览器入口为 [127.0.0.1:3777](http://127.0.0.1:3777/)，指标 API 为 [127.0.0.1:8877](http://127.0.0.1:8877/healthz)。编译、控制台启动和回归方法见 [Phase 4 验收](docs/acceptance-phase4.md)。
+## 核心目录结构
+
+- `engine/include/eb/` & `engine/src/`：张量视图、内存映射加载器、量化 KV Cache、Transformer 前向、FSM 掩码与 `System One` 内核
+- `engine/kernels/`：`v0`~`v4` GEMM/GEMV 与 AVX2/FMA 算子实现
+- `benchmarks/`：STREAM Triad 内存带宽与 FMA 算力峰值 Roofline 基准
+- `wasm/`、`backend/`、`frontend/`：Emscripten WASM 绑定、FastAPI + SQLite WAL 轻量后端与 Next.js 控制台
+- `tools/`、`artifacts/`、`docs/`：权重导出脚本、消融评测脚本、实测 JSON 工件与分阶段验收文档

@@ -1,5 +1,5 @@
 param(
-    [string]$Python = 'C:/Users/IUU/anaconda3/envs/daily/python.exe',
+    [string]$Python = 'python',
     [string]$DependencyDirectory = (Join-Path $PSScriptRoot '.deps'),
     [string]$TorchSitePackages = '',
     [string]$ModelCache = (Join-Path $PSScriptRoot '.hf-cache'),

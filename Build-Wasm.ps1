@@ -16,6 +16,6 @@ try {
     if ($LASTEXITCODE) { throw "WASM build failed: $LASTEXITCODE" }
     $emversion=(& "$Sdk/upstream/emscripten/emcc.bat" --version | Select-Object -First 1)
     $cpu=(Get-ItemPropertyValue 'HKLM:/HARDWARE/DESCRIPTION/System/CentralProcessor/0' -Name ProcessorNameString).Trim()
-    & 'C:/Users/IUU/anaconda3/envs/daily/python.exe' tools/export_web_asset.py --output frontend/public/wasm --compiler "$emversion" --cpu $cpu
+    python tools/export_web_asset.py --output frontend/public/wasm --compiler "$emversion" --cpu $cpu
     if ($LASTEXITCODE) { throw "Model layer export failed: $LASTEXITCODE" }
 } finally { Pop-Location }
