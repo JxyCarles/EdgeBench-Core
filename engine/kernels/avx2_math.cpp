@@ -1,6 +1,7 @@
 #include "eb/kernels.hpp"
 #include <algorithm>
 #include <chrono>
+#include <cstring>
 #include <immintrin.h>
 #include <omp.h>
 namespace eb::detail {
@@ -45,18 +46,36 @@ void avx_gemm(const float* a,const float* b,float* c,std::size_t m,std::size_t n
     for(std::ptrdiff_t t=0;t<groups;++t) tile<4>(a+4*t*k,b,c+4*t*n,n,k);
     for(std::size_t i=m/4*4;i<m;++i) tile<1>(a+i*k,b,c+i*n,n,k);
 }
-float avx_group(const float* a,const std::byte* block,Quant mode) {
-    __m256 acc=_mm256_setzero_ps();
-    for(int i=0;i<32;i+=8) {
-        auto bits=_mm_loadl_epi64(reinterpret_cast<const __m128i*>(block+4+(mode==Quant::q8?i:i%16)));
-        if(mode==Quant::q4) {
-            if(i>=16) bits=_mm_srli_epi16(bits,4);
-            bits=_mm_sub_epi8(_mm_and_si128(bits,_mm_set1_epi8(15)),_mm_set1_epi8(8));
+template<Quant mode>
+static float quant_row(const float* input, const std::byte* row, std::size_t groups) {
+    constexpr auto stride = mode == Quant::q8 ? 36 : 20;
+    auto total = _mm256_setzero_ps();
+    for (std::size_t group = 0; group < groups; ++group) {
+        const auto* a = input + group * 32;
+        const auto* block = row + group * stride;
+        __m256 acc=_mm256_setzero_ps();
+        for(int i=0;i<32;i+=8) {
+            auto bits=_mm_loadl_epi64(reinterpret_cast<const __m128i*>(block+4+(mode==Quant::q8?i:i%16)));
+            if(mode==Quant::q4) {
+                if(i>=16) bits=_mm_srli_epi16(bits,4);
+                bits=_mm_sub_epi8(_mm_and_si128(bits,_mm_set1_epi8(15)),_mm_set1_epi8(8));
+            }
+            const auto q=_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(bits));
+            acc=_mm256_fmadd_ps(_mm256_loadu_ps(a+i),q,acc);
         }
-        const auto q=_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(bits));
-        acc=_mm256_fmadd_ps(_mm256_loadu_ps(a+i),q,acc);
+        float scale;
+        std::memcpy(&scale, block, sizeof scale);
+        total = _mm256_fmadd_ps(_mm256_set1_ps(scale), acc, total);
     }
-    return sum8(acc);
+    auto halves = _mm_add_ps(_mm256_castps256_ps128(total), _mm256_extractf128_ps(total, 1));
+    halves = _mm_hadd_ps(halves, halves);
+    return _mm_cvtss_f32(_mm_hadd_ps(halves, halves));
+}
+float row_dot_q8_avx2(const float* input, const std::byte* row, std::size_t groups) {
+    return quant_row<Quant::q8>(input, row, groups);
+}
+float row_dot_q4_avx2(const float* input, const std::byte* row, std::size_t groups) {
+    return quant_row<Quant::q4>(input, row, groups);
 }
 double avx_fma_peak(unsigned threads) {
     constexpr int loops=2'000'000, chains=8;

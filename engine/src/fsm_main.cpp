@@ -105,6 +105,36 @@ void batch(const char* weight,const char* vocab_file,const char* prompts_file,un
         std::cout.flush();
     }
 }
+void generation_bench(int argc, char** argv) {
+    const auto generated = number(argv[3]);
+    const auto repeats = number(argv[4]);
+    const auto threads = number(argv[5]);
+    if (generated < 2 || !repeats || repeats > 100 || !threads ||
+        threads > static_cast<unsigned>(std::numeric_limits<int>::max()))
+        throw std::invalid_argument("Invalid generation benchmark dimensions");
+    std::vector<unsigned> prompt;
+    for (int i = 6; i < argc; ++i) prompt.push_back(number(argv[i]));
+    omp_set_num_threads(static_cast<int>(threads));
+    const eb::ModelFile file(argv[2]);
+    eb::Model model(file, prompt.size() + generated - 1, eb::KvMode::fp16);
+    for (unsigned trial = 0; trial <= repeats; ++trial) {
+        model.reset();
+        const auto start = Clock::now();
+        std::span<const float> logits;
+        for (std::size_t i = 0; i < prompt.size(); ++i)
+            logits = model.step(prompt[i], i + 1 == prompt.size());
+        auto token = top(logits);
+        const auto first = Clock::now();
+        for (unsigned i = 1; i < generated; ++i) token = top(model.step(token));
+        const auto end = Clock::now();
+        if (trial) {
+            std::cout << "{\"ttft_ms\":" << millis(first-start)
+                      << ",\"decode_tps\":" << (generated-1)*1000.0/millis(end-first)
+                      << ",\"last_token\":" << token << "}\n";
+        }
+    }
+}
+
 void decode_bench(const char* weight,unsigned tokens,unsigned repeats) {
     if(!tokens || !repeats || repeats>100) throw std::invalid_argument("Invalid decode test dimensions");
     const eb::ModelFile file(weight);
@@ -128,7 +158,16 @@ int main(int argc,char** argv) try {
     const std::string_view command=argc>1?argv[1]:"";
     if(command=="build-info" && argc==2) std::cout<<EB_COMMIT<<'\n'<<EB_COMPILER<<'\n'<<EB_FLAGS<<'\n';
     else if(command=="batch" && argc==6) batch(argv[2],argv[3],argv[4],number(argv[5]));
-    else if(command=="bench-decode" && argc==5) decode_bench(argv[2],number(argv[3]),number(argv[4]));
-    else throw std::invalid_argument("Usage: eb-fsm batch WEIGHTS VOCAB PROMPTS EOS | bench-decode WEIGHTS TOKENS REPEATS");
+    else if(command=="bench-generation" && argc>=7) generation_bench(argc,argv);
+    else if(command=="bench-decode" && (argc==5 || argc==6)) {
+        if (argc==6) {
+            const auto threads=number(argv[5]);
+            if (!threads || threads>static_cast<unsigned>(std::numeric_limits<int>::max()))
+                throw std::invalid_argument("Invalid thread count");
+            omp_set_num_threads(static_cast<int>(threads));
+        }
+        decode_bench(argv[2],number(argv[3]),number(argv[4]));
+    }
+    else throw std::invalid_argument("Usage: eb-fsm batch WEIGHTS VOCAB PROMPTS EOS | bench-decode WEIGHTS TOKENS REPEATS [THREADS] | bench-generation WEIGHTS GENERATED REPEATS THREADS PROMPT_TOKEN...");
     return 0;
 } catch(const std::exception& e) { std::cerr<<e.what()<<'\n';return 1; }

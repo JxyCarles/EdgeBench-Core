@@ -24,22 +24,7 @@ float row_dot(const float* row,const float* input,std::size_t columns) noexcept 
     for(std::size_t i=0;i<columns;++i) sum+=row[i]*input[i];
     return sum;
 }
-float quant_dot(const std::byte* row,const float* input,std::size_t blocks,unsigned dtype,bool simd) noexcept {
-    const auto stride=dtype==1?36u:20u;
-    float sum=0;
-    for(std::size_t block=0;block<blocks;++block) {
-        const auto* data=row+block*stride;
-        const auto* x=input+block*32;
-        float dot=0;
-#ifdef EB_BUILD_AVX2
-        if(simd) dot=detail::avx_group(x,data,static_cast<Quant>(dtype));
-        else
-#endif
-        for(unsigned i=0;i<32;++i) dot+=x[i]*static_cast<float>(digit(data,i,dtype));
-        sum+=dot*read_scale(data);
-    }
-    return sum;
-}
+
 }
 void rms_norm(std::span<const float> x,std::span<const float> weight,float epsilon,std::span<float> out) noexcept {
     float squares=0;
@@ -61,21 +46,21 @@ void swiglu(std::span<float> gate,std::span<const float> up) noexcept {
 void project(TensorView matrix,std::span<const float> input,std::span<float> output) noexcept {
     const auto columns=input.size();
     const auto rows=static_cast<std::ptrdiff_t>(output.size());
-    const bool simd=avx2();
     if(matrix.dtype==0) {
         const auto* start=reinterpret_cast<const float*>(matrix.bytes.data());
         auto dot=row_dot;
 #ifdef EB_BUILD_AVX2
-        if(simd) dot=detail::row_dot_avx2;
+        if(avx2()) dot=detail::row_dot_avx2;
 #endif
         #pragma omp parallel for schedule(static) if(rows>=512)
         for(std::ptrdiff_t row=0;row<rows;++row)
             output[row]=dot(start+row*columns,input.data(),columns);
     } else {
+        const auto dot = detail::quant_row_dot(static_cast<Quant>(matrix.dtype));
         const auto blocks=columns/32, stride=blocks*(matrix.dtype==1?36u:20u);
         #pragma omp parallel for schedule(static) if(rows>=512)
         for(std::ptrdiff_t row=0;row<rows;++row)
-            output[row]=quant_dot(matrix.bytes.data()+row*stride,input.data(),blocks,matrix.dtype,simd);
+            output[row]=dot(input.data(),matrix.bytes.data()+row*stride,blocks);
     }
 }
 void embedding(TensorView matrix,std::size_t token,std::span<float> output) noexcept {

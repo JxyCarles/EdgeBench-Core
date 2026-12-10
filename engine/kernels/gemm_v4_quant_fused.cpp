@@ -24,6 +24,23 @@ float scalar_group(const float* a,const std::byte* block,Quant mode) {
     }
     return sum;
 }
+template<Quant mode>
+float scalar_row(const float* input, const std::byte* row, std::size_t groups) {
+    float total = 0;
+    for (std::size_t g = 0; g < groups; ++g) {
+        const auto* block = row + g * block_bytes(mode);
+        float scale;
+        std::memcpy(&scale, block, sizeof scale);
+        total += scale * scalar_group(input + g * 32, block, mode);
+    }
+    return total;
+}
+}
+detail::QuantRowDot detail::quant_row_dot(Quant mode) {
+#ifdef EB_BUILD_AVX2
+    if (avx2()) return mode == Quant::q8 ? row_dot_q8_avx2 : row_dot_q4_avx2;
+#endif
+    return mode == Quant::q8 ? scalar_row<Quant::q8> : scalar_row<Quant::q4>;
 }
 Packed pack(std::span<const float> weights,std::size_t n,std::size_t k,Quant mode) {
     if(!n || !k || weights.size()%n || weights.size()/n!=k || k%32)
@@ -62,23 +79,17 @@ void v4(const float* a,const Packed& weights,float* c,std::size_t m) {
     const auto k=weights.columns,n=weights.rows;
     const auto groups=k/32;
     const auto stride=block_bytes(weights.mode);
-    auto group_dot=scalar_group;
-#ifdef EB_BUILD_AVX2
-    if(avx2()) group_dot=detail::avx_group;
-#endif
-    #pragma omp parallel for schedule(static) if(n>=512 && m>=8)
-    for(std::ptrdiff_t row=0;row<static_cast<std::ptrdiff_t>(m);++row) {
-        const auto i=static_cast<std::size_t>(row);
-        for(std::size_t j=0;j<n;++j) {
-            float sum=0;
-            for(std::size_t t=0;t<groups;++t) {
-                const auto* block=weights.bytes.data()+(j*groups+t)*stride;
-                float scale;
-                std::memcpy(&scale,block,4);
-                sum+=scale*group_dot(a+i*k+t*32,block,weights.mode);
-            }
-            c[i*n+j]=sum;
-        }
+    const auto dot = detail::quant_row_dot(weights.mode);
+    const auto row_bytes = groups * stride;
+    if (m == 1) {
+        #pragma omp parallel for schedule(static) if(n>=512)
+        for (std::ptrdiff_t j = 0; j < static_cast<std::ptrdiff_t>(n); ++j)
+            c[j] = dot(a, weights.bytes.data() + j * row_bytes, groups);
+        return;
     }
+    #pragma omp parallel for schedule(static) if(n>=512 && m>=8)
+    for (std::ptrdiff_t i = 0; i < static_cast<std::ptrdiff_t>(m); ++i)
+        for (std::size_t j = 0; j < n; ++j)
+            c[i*n+j] = dot(a+i*k, weights.bytes.data()+j*row_bytes, groups);
 }
 }

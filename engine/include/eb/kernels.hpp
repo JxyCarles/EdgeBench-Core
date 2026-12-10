@@ -24,9 +24,12 @@ Floats transpose_weights(std::span<const float> rows, std::size_t n, std::size_t
 void v4(const float* a, const Packed&, float* c, std::size_t m);
 double fma_peak(unsigned threads);
 namespace detail {
+using QuantRowDot = float (*)(const float*, const std::byte*, std::size_t);
+QuantRowDot quant_row_dot(Quant mode);
 #ifdef EB_BUILD_AVX2
 void avx_gemm(const float*,const float*,float*,std::size_t,std::size_t,std::size_t);
-float avx_group(const float*,const std::byte*,Quant);
+float row_dot_q8_avx2(const float*, const std::byte*, std::size_t);
+float row_dot_q4_avx2(const float*, const std::byte*, std::size_t);
 double avx_fma_peak(unsigned);
 #endif
 }
